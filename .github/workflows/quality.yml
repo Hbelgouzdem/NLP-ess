@@ -7,6 +7,10 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      run_sonar:
+        description: Analyser avec un SonarQube privé sur le runner
+        type: boolean
+        default: false
       run_ragas:
         description: Exécuter RAGAS avec Ollama sur des données synthétiques
         type: boolean
@@ -173,11 +177,12 @@ jobs:
   sonar:
     name: SonarQube
     needs: pytest
-    if: ${{ vars.DOCUFLOW_SONAR_ENABLED == 'true' && github.event_name != 'pull_request' }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.run_sonar) || (vars.DOCUFLOW_SONAR_ENABLED == 'true' && github.event_name != 'pull_request') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-      SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+      SONAR_TOKEN: ${{ !inputs.run_sonar && secrets.SONAR_TOKEN || '' }}
+      SONAR_HOST_URL: ${{ inputs.run_sonar && 'http://127.0.0.1:9000' || secrets.SONAR_HOST_URL }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -187,6 +192,9 @@ jobs:
         with:
           name: docuflow-report-pytest
           path: data/evaluation
+      - name: Démarrer un SonarQube privé et temporaire
+        if: ${{ inputs.run_sonar }}
+        run: bash .github/scripts/start-ci-sonar.sh
       - uses: SonarSource/sonarqube-scan-action@v7
         id: scan
         with:
