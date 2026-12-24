@@ -203,11 +203,18 @@ jobs:
         if: ${{ !cancelled() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
         run: python -m app.evaluation.sonar_snapshot
         working-directory: backend
+      - name: Conserver le journal du serveur SonarQube
+        if: ${{ !cancelled() && inputs.run_sonar }}
+        run: |
+          mkdir -p data/evaluation
+          docker logs docuflow-sonar > data/evaluation/sonar-server.log 2>&1 || true
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:
           name: docuflow-report-sonar
-          path: data/evaluation/sonar.json
+          path: |
+            data/evaluation/sonar.json
+            data/evaluation/sonar-server.log
           retention-days: 14
 
   ragas:
@@ -226,12 +233,26 @@ jobs:
       - name: Démarrer Ollama et charger les modèles
         run: |
           docker run --detach --name docuflow-ollama -p 127.0.0.1:11434:11434 ollama/ollama
-          curl --retry 30 --retry-delay 1 --retry-connrefused --fail "$OLLAMA_URL/api/tags"
+          for attempt in {1..60}; do
+            if curl --silent --fail --max-time 3 "$OLLAMA_URL/api/tags" >/dev/null; then
+              break
+            fi
+            if [ "$attempt" -eq 60 ]; then
+              echo 'Ollama ne répond pas après le démarrage.' >&2
+              exit 1
+            fi
+            sleep 2
+          done
           docker exec docuflow-ollama ollama pull qwen2.5:1.5b
           docker exec docuflow-ollama ollama pull bge-m3
       - run: bash .github/scripts/start-ci-api.sh ragas
       - run: python -m app.evaluation.ragas_eval --limit 1
         working-directory: backend
+      - name: Conserver le journal Ollama
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data/evaluation
+          docker logs docuflow-ollama > data/evaluation/ragas-ollama.log 2>&1 || true
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:
@@ -239,6 +260,7 @@ jobs:
           path: |
             data/evaluation/ragas.json
             data/evaluation/ragas-api.log
+            data/evaluation/ragas-ollama.log
           retention-days: 14
 
   reports:

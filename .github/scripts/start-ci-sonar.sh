@@ -21,12 +21,15 @@ for attempt in {1..90}; do
   sleep 2
 done
 
-password=$(openssl rand -hex 32)
+# Le mot de passe doit combiner majuscule, minuscule, chiffre et caractère spécial.
+password="Aa1!$(openssl rand -hex 32)"
 echo "::add-mask::$password"
-curl --fail --silent --show-error --user admin:admin \
+echo 'Initialiser le mot de passe administrateur.'
+curl --fail-with-body --silent --show-error --user admin:admin \
   --data-urlencode login=admin --data-urlencode previousPassword=admin \
   --data-urlencode "password=$password" "$SONAR_HOST_URL/api/users/change_password"
-curl --fail --silent --show-error --user "admin:$password" \
+echo 'Créer le projet privé DocuFlow.'
+curl --fail-with-body --silent --show-error --user "admin:$password" \
   --data-urlencode project=docuflow-ai --data-urlencode 'name=DocuFlow AI' \
   --data-urlencode mainBranch=main --data-urlencode visibility=private \
   "$SONAR_HOST_URL/api/projects/create" >/dev/null
