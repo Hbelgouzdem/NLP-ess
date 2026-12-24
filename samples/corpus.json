@@ -1,0 +1,716 @@
+[
+  {
+    "id": "invoice-fr-1",
+    "kind": "invoice",
+    "language": "fr",
+    "layout": "classic",
+    "split": "train",
+    "synthetic": true,
+    "text": "Facture\nFacture n°: DF-220\nFournisseur: Atelier Zéphyr\nClient: Amina Idrissi\nDate: 2026-05-10\nTotal: 38.50 EUR\nRepère documentaire: DFREF-111Z",
+    "fields": {
+      "invoice_number": "DF-220",
+      "supplier": "Atelier Zéphyr",
+      "customer": "Amina Idrissi",
+      "date": "2026-05-10",
+      "total": "38.50",
+      "currency": "EUR"
+    },
+    "query": "DFREF-111Z"
+  },
+  {
+    "id": "invoice-en-2",
+    "kind": "invoice",
+    "language": "en",
+    "layout": "ledger",
+    "split": "train",
+    "synthetic": true,
+    "text": "Invoice\nTechnical file: North Lab\nInvoice #: DF-221\nSupplier: Juniper Studio\nCustomer: Morgan Rivera\nDate: 2026-05-11\nTotal: 55.50 USD\nDocument marker: DFREF-112Z",
+    "fields": {
+      "invoice_number": "DF-221",
+      "supplier": "Juniper Studio",
+      "customer": "Morgan Rivera",
+      "date": "2026-05-11",
+      "total": "55.50",
+      "currency": "USD"
+    },
+    "query": "DFREF-112Z"
+  },
+  {
+    "id": "invoice-ar-3",
+    "kind": "invoice",
+    "language": "ar",
+    "layout": "letter",
+    "split": "train",
+    "synthetic": true,
+    "text": "فاتورة\nرقم الفاتورة: DF-222\nالمورد: ورشة الأفق\nالعميل: ليلى أمين\nالتاريخ: 2026-05-12\nالإجمالي: 72.50 MAD\nعلامة الملف: DFREF-113Z",
+    "fields": {
+      "invoice_number": "DF-222",
+      "supplier": "ورشة الأفق",
+      "customer": "ليلى أمين",
+      "date": "2026-05-12",
+      "total": "72.50",
+      "currency": "MAD"
+    },
+    "query": "DFREF-113Z"
+  },
+  {
+    "id": "invoice-fr-4",
+    "kind": "invoice",
+    "language": "fr",
+    "layout": "boxed",
+    "split": "validation",
+    "synthetic": true,
+    "text": "Facture / Équipe Horizon\nDossier technique: Équipe Horizon\nTotal: 89.50 EUR\nDate: 2026-05-13\nClient: Amina Idrissi\nFournisseur: Atelier Zéphyr\nFacture n°: DF-223\nRepère documentaire: DFREF-114Z",
+    "fields": {
+      "invoice_number": "DF-223",
+      "supplier": "Atelier Zéphyr",
+      "customer": "Amina Idrissi",
+      "date": "2026-05-13",
+      "total": "89.50",
+      "currency": "EUR"
+    },
+    "query": "DFREF-114Z"
+  },
+  {
+    "id": "invoice-en-5",
+    "kind": "invoice",
+    "language": "en",
+    "layout": "compact",
+    "split": "test",
+    "synthetic": true,
+    "text": "Invoice / Juniper Studio\nTotal: 106.50 USD\nDate: 2026-05-14\nCustomer: Morgan Rivera\nSupplier: Juniper Studio\nInvoice #: DF-224\nDocument marker: DFREF-115Z",
+    "fields": {
+      "invoice_number": "DF-224",
+      "supplier": "Juniper Studio",
+      "customer": "Morgan Rivera",
+      "date": "2026-05-14",
+      "total": "106.50",
+      "currency": "USD"
+    },
+    "query": "DFREF-115Z"
+  },
+  {
+    "id": "invoice-ar-6",
+    "kind": "invoice",
+    "language": "ar",
+    "layout": "reverse",
+    "split": "test",
+    "synthetic": true,
+    "text": "فاتورة / ليلى أمين\nملف تقني: مركز النور\nالإجمالي: 123.50 MAD\nالتاريخ: 2026-05-15\nالعميل: ليلى أمين\nالمورد: ورشة الأفق\nرقم الفاتورة: DF-225\nعلامة الملف: DFREF-116Z",
+    "fields": {
+      "invoice_number": "DF-225",
+      "supplier": "ورشة الأفق",
+      "customer": "ليلى أمين",
+      "date": "2026-05-15",
+      "total": "123.50",
+      "currency": "MAD"
+    },
+    "query": "DFREF-116Z"
+  },
+  {
+    "id": "receipt-fr-1",
+    "kind": "receipt",
+    "language": "fr",
+    "layout": "classic",
+    "split": "train",
+    "synthetic": true,
+    "text": "Caisse · merci de votre visite\nMagasin: Atelier Zéphyr\nDate: 2026-05-10\nMode de paiement: Carte\nTotal: 38.50 EUR\nRepère documentaire: DFREF-211Z",
+    "fields": {
+      "merchant": "Atelier Zéphyr",
+      "date": "2026-05-10",
+      "payment_method": "Carte",
+      "total": "38.50",
+      "currency": "EUR"
+    },
+    "query": "DFREF-211Z"
+  },
+  {
+    "id": "receipt-en-2",
+    "kind": "receipt",
+    "language": "en",
+    "layout": "ledger",
+    "split": "train",
+    "synthetic": true,
+    "text": "Cash sale · Cashier\nTechnical file: North Lab\nMerchant: Juniper Studio\nDate: 2026-05-11\nPayment method: Card\nTotal: 55.50 USD\nDocument marker: DFREF-212Z",
+    "fields": {
+      "merchant": "Juniper Studio",
+      "date": "2026-05-11",
+      "payment_method": "Card",
+      "total": "55.50",
+      "currency": "USD"
+    },
+    "query": "DFREF-212Z"
+  },
+  {
+    "id": "receipt-ar-3",
+    "kind": "receipt",
+    "language": "ar",
+    "layout": "letter",
+    "split": "train",
+    "synthetic": true,
+    "text": "إيصال\nالمتجر: ورشة الأفق\nالتاريخ: 2026-05-12\nطريقة الدفع: بطاقة\nالإجمالي: 72.50 MAD\nعلامة الملف: DFREF-213Z",
+    "fields": {
+      "merchant": "ورشة الأفق",
+      "date": "2026-05-12",
+      "payment_method": "بطاقة",
+      "total": "72.50",
+      "currency": "MAD"
+    },
+    "query": "DFREF-213Z"
+  },
+  {
+    "id": "receipt-fr-4",
+    "kind": "receipt",
+    "language": "fr",
+    "layout": "boxed",
+    "split": "validation",
+    "synthetic": true,
+    "text": "Caisse · merci de votre visite / Équipe Horizon\nDossier technique: Équipe Horizon\nTotal: 89.50 EUR\nMode de paiement: Carte\nDate: 2026-05-13\nMagasin: Atelier Zéphyr\nRepère documentaire: DFREF-214Z",
+    "fields": {
+      "merchant": "Atelier Zéphyr",
+      "date": "2026-05-13",
+      "payment_method": "Carte",
+      "total": "89.50",
+      "currency": "EUR"
+    },
+    "query": "DFREF-214Z"
+  },
+  {
+    "id": "receipt-en-5",
+    "kind": "receipt",
+    "language": "en",
+    "layout": "compact",
+    "split": "test",
+    "synthetic": true,
+    "text": "Cash sale · Cashier / Juniper Studio\nTotal: 106.50 USD\nPayment method: Card\nDate: 2026-05-14\nMerchant: Juniper Studio\nDocument marker: DFREF-215Z",
+    "fields": {
+      "merchant": "Juniper Studio",
+      "date": "2026-05-14",
+      "payment_method": "Card",
+      "total": "106.50",
+      "currency": "USD"
+    },
+    "query": "DFREF-215Z"
+  },
+  {
+    "id": "receipt-ar-6",
+    "kind": "receipt",
+    "language": "ar",
+    "layout": "reverse",
+    "split": "test",
+    "synthetic": true,
+    "text": "إيصال / ليلى أمين\nملف تقني: مركز النور\nالإجمالي: 123.50 MAD\nطريقة الدفع: بطاقة\nالتاريخ: 2026-05-15\nالمتجر: ورشة الأفق\nعلامة الملف: DFREF-216Z",
+    "fields": {
+      "merchant": "ورشة الأفق",
+      "date": "2026-05-15",
+      "payment_method": "بطاقة",
+      "total": "123.50",
+      "currency": "MAD"
+    },
+    "query": "DFREF-216Z"
+  },
+  {
+    "id": "contract-fr-1",
+    "kind": "contract",
+    "language": "fr",
+    "layout": "classic",
+    "split": "train",
+    "synthetic": true,
+    "text": "Contrat\nParties: Atelier Zéphyr ; Amina Idrissi\nDate de début: 2026-05-10\nDate de fin: 2027-05-20\nRenouvellement: Sur accord écrit\nRepère documentaire: DFREF-311Z",
+    "fields": {
+      "parties": [
+        "Atelier Zéphyr",
+        "Amina Idrissi"
+      ],
+      "start_date": "2026-05-10",
+      "end_date": "2027-05-20",
+      "renewal": "Sur accord écrit"
+    },
+    "query": "DFREF-311Z"
+  },
+  {
+    "id": "contract-en-2",
+    "kind": "contract",
+    "language": "en",
+    "layout": "ledger",
+    "split": "train",
+    "synthetic": true,
+    "text": "Service agreement\nTechnical file: North Lab\nParties: Juniper Studio ; Morgan Rivera\nStart date: 2026-05-11\nEnd date: 2027-05-20\nRenewal: By written consent\nDocument marker: DFREF-312Z",
+    "fields": {
+      "parties": [
+        "Juniper Studio",
+        "Morgan Rivera"
+      ],
+      "start_date": "2026-05-11",
+      "end_date": "2027-05-20",
+      "renewal": "By written consent"
+    },
+    "query": "DFREF-312Z"
+  },
+  {
+    "id": "contract-ar-3",
+    "kind": "contract",
+    "language": "ar",
+    "layout": "letter",
+    "split": "train",
+    "synthetic": true,
+    "text": "عقد\nالأطراف: ورشة الأفق ; ليلى أمين\nتاريخ البدء: 2026-05-12\nتاريخ الانتهاء: 2027-05-20\nالتجديد: باتفاق مكتوب\nعلامة الملف: DFREF-313Z",
+    "fields": {
+      "parties": [
+        "ورشة الأفق",
+        "ليلى أمين"
+      ],
+      "start_date": "2026-05-12",
+      "end_date": "2027-05-20",
+      "renewal": "باتفاق مكتوب"
+    },
+    "query": "DFREF-313Z"
+  },
+  {
+    "id": "contract-fr-4",
+    "kind": "contract",
+    "language": "fr",
+    "layout": "boxed",
+    "split": "validation",
+    "synthetic": true,
+    "text": "Contrat / Équipe Horizon\nDossier technique: Équipe Horizon\nRenouvellement: Sur accord écrit\nDate de fin: 2027-05-20\nDate de début: 2026-05-13\nParties: Atelier Zéphyr ; Amina Idrissi\nRepère documentaire: DFREF-314Z",
+    "fields": {
+      "parties": [
+        "Atelier Zéphyr",
+        "Amina Idrissi"
+      ],
+      "start_date": "2026-05-13",
+      "end_date": "2027-05-20",
+      "renewal": "Sur accord écrit"
+    },
+    "query": "DFREF-314Z"
+  },
+  {
+    "id": "contract-en-5",
+    "kind": "contract",
+    "language": "en",
+    "layout": "compact",
+    "split": "test",
+    "synthetic": true,
+    "text": "Service agreement / Juniper Studio\nRenewal: By written consent\nEnd date: 2027-05-20\nStart date: 2026-05-14\nParties: Juniper Studio ; Morgan Rivera\nDocument marker: DFREF-315Z",
+    "fields": {
+      "parties": [
+        "Juniper Studio",
+        "Morgan Rivera"
+      ],
+      "start_date": "2026-05-14",
+      "end_date": "2027-05-20",
+      "renewal": "By written consent"
+    },
+    "query": "DFREF-315Z"
+  },
+  {
+    "id": "contract-ar-6",
+    "kind": "contract",
+    "language": "ar",
+    "layout": "reverse",
+    "split": "test",
+    "synthetic": true,
+    "text": "عقد / ليلى أمين\nملف تقني: مركز النور\nالتجديد: باتفاق مكتوب\nتاريخ الانتهاء: 2027-05-20\nتاريخ البدء: 2026-05-15\nالأطراف: ورشة الأفق ; ليلى أمين\nعلامة الملف: DFREF-316Z",
+    "fields": {
+      "parties": [
+        "ورشة الأفق",
+        "ليلى أمين"
+      ],
+      "start_date": "2026-05-15",
+      "end_date": "2027-05-20",
+      "renewal": "باتفاق مكتوب"
+    },
+    "query": "DFREF-316Z"
+  },
+  {
+    "id": "cv-fr-1",
+    "kind": "cv",
+    "language": "fr",
+    "layout": "classic",
+    "split": "train",
+    "synthetic": true,
+    "text": "Curriculum vitae\nNom: Amina Idrissi\nFormation: Équipe Horizon\nCompétences: Python ; SQL\nExpérience: Atelier Zéphyr\nRepère documentaire: DFREF-411Z",
+    "fields": {
+      "name": "Amina Idrissi",
+      "education": [
+        "Équipe Horizon"
+      ],
+      "skills": [
+        "Python",
+        "SQL"
+      ],
+      "experience": [
+        "Atelier Zéphyr"
+      ]
+    },
+    "query": "DFREF-411Z"
+  },
+  {
+    "id": "cv-en-2",
+    "kind": "cv",
+    "language": "en",
+    "layout": "ledger",
+    "split": "train",
+    "synthetic": true,
+    "text": "Résumé\nTechnical file: North Lab\nName: Morgan Rivera\nEducation: North Lab\nSkills: Python ; SQL\nExperience: Juniper Studio\nDocument marker: DFREF-412Z",
+    "fields": {
+      "name": "Morgan Rivera",
+      "education": [
+        "North Lab"
+      ],
+      "skills": [
+        "Python",
+        "SQL"
+      ],
+      "experience": [
+        "Juniper Studio"
+      ]
+    },
+    "query": "DFREF-412Z"
+  },
+  {
+    "id": "cv-ar-3",
+    "kind": "cv",
+    "language": "ar",
+    "layout": "letter",
+    "split": "train",
+    "synthetic": true,
+    "text": "السيرة الذاتية\nالاسم: ليلى أمين\nالتعليم: مركز النور\nالمهارات: Python ; SQL\nالخبرة: ورشة الأفق\nعلامة الملف: DFREF-413Z",
+    "fields": {
+      "name": "ليلى أمين",
+      "education": [
+        "مركز النور"
+      ],
+      "skills": [
+        "Python",
+        "SQL"
+      ],
+      "experience": [
+        "ورشة الأفق"
+      ]
+    },
+    "query": "DFREF-413Z"
+  },
+  {
+    "id": "cv-fr-4",
+    "kind": "cv",
+    "language": "fr",
+    "layout": "boxed",
+    "split": "validation",
+    "synthetic": true,
+    "text": "Curriculum vitae / Équipe Horizon\nDossier technique: Équipe Horizon\nExpérience: Atelier Zéphyr\nCompétences: Python ; SQL\nFormation: Équipe Horizon\nNom: Amina Idrissi\nRepère documentaire: DFREF-414Z",
+    "fields": {
+      "name": "Amina Idrissi",
+      "education": [
+        "Équipe Horizon"
+      ],
+      "skills": [
+        "Python",
+        "SQL"
+      ],
+      "experience": [
+        "Atelier Zéphyr"
+      ]
+    },
+    "query": "DFREF-414Z"
+  },
+  {
+    "id": "cv-en-5",
+    "kind": "cv",
+    "language": "en",
+    "layout": "compact",
+    "split": "test",
+    "synthetic": true,
+    "text": "Résumé / Juniper Studio\nExperience: Juniper Studio\nSkills: Python ; SQL\nEducation: North Lab\nName: Morgan Rivera\nDocument marker: DFREF-415Z",
+    "fields": {
+      "name": "Morgan Rivera",
+      "education": [
+        "North Lab"
+      ],
+      "skills": [
+        "Python",
+        "SQL"
+      ],
+      "experience": [
+        "Juniper Studio"
+      ]
+    },
+    "query": "DFREF-415Z"
+  },
+  {
+    "id": "cv-ar-6",
+    "kind": "cv",
+    "language": "ar",
+    "layout": "reverse",
+    "split": "test",
+    "synthetic": true,
+    "text": "السيرة الذاتية / ليلى أمين\nملف تقني: مركز النور\nالخبرة: ورشة الأفق\nالمهارات: Python ; SQL\nالتعليم: مركز النور\nالاسم: ليلى أمين\nعلامة الملف: DFREF-416Z",
+    "fields": {
+      "name": "ليلى أمين",
+      "education": [
+        "مركز النور"
+      ],
+      "skills": [
+        "Python",
+        "SQL"
+      ],
+      "experience": [
+        "ورشة الأفق"
+      ]
+    },
+    "query": "DFREF-416Z"
+  },
+  {
+    "id": "form-fr-1",
+    "kind": "form",
+    "language": "fr",
+    "layout": "classic",
+    "split": "train",
+    "synthetic": true,
+    "text": "Formulaire\nDemandeur: Amina Idrissi\nRéférence: FR-420\nDate: 2026-05-10\nService: Équipe Horizon\nRepère documentaire: DFREF-511Z",
+    "fields": {
+      "requester": "Amina Idrissi",
+      "reference": "FR-420",
+      "date": "2026-05-10",
+      "service": "Équipe Horizon"
+    },
+    "query": "DFREF-511Z"
+  },
+  {
+    "id": "form-en-2",
+    "kind": "form",
+    "language": "en",
+    "layout": "ledger",
+    "split": "train",
+    "synthetic": true,
+    "text": "Application form\nTechnical file: North Lab\nRequester: Morgan Rivera\nReference: FR-421\nDate: 2026-05-11\nDepartment: North Lab\nDocument marker: DFREF-512Z",
+    "fields": {
+      "requester": "Morgan Rivera",
+      "reference": "FR-421",
+      "date": "2026-05-11",
+      "service": "North Lab"
+    },
+    "query": "DFREF-512Z"
+  },
+  {
+    "id": "form-ar-3",
+    "kind": "form",
+    "language": "ar",
+    "layout": "letter",
+    "split": "train",
+    "synthetic": true,
+    "text": "استمارة\nطالب: ليلى أمين\nالمرجع: FR-422\nالتاريخ: 2026-05-12\nالخدمة: مركز النور\nعلامة الملف: DFREF-513Z",
+    "fields": {
+      "requester": "ليلى أمين",
+      "reference": "FR-422",
+      "date": "2026-05-12",
+      "service": "مركز النور"
+    },
+    "query": "DFREF-513Z"
+  },
+  {
+    "id": "form-fr-4",
+    "kind": "form",
+    "language": "fr",
+    "layout": "boxed",
+    "split": "validation",
+    "synthetic": true,
+    "text": "Formulaire / Équipe Horizon\nDossier technique: Équipe Horizon\nService: Équipe Horizon\nDate: 2026-05-13\nRéférence: FR-423\nDemandeur: Amina Idrissi\nRepère documentaire: DFREF-514Z",
+    "fields": {
+      "requester": "Amina Idrissi",
+      "reference": "FR-423",
+      "date": "2026-05-13",
+      "service": "Équipe Horizon"
+    },
+    "query": "DFREF-514Z"
+  },
+  {
+    "id": "form-en-5",
+    "kind": "form",
+    "language": "en",
+    "layout": "compact",
+    "split": "test",
+    "synthetic": true,
+    "text": "Application form / Juniper Studio\nDepartment: North Lab\nDate: 2026-05-14\nReference: FR-424\nRequester: Morgan Rivera\nDocument marker: DFREF-515Z",
+    "fields": {
+      "requester": "Morgan Rivera",
+      "reference": "FR-424",
+      "date": "2026-05-14",
+      "service": "North Lab"
+    },
+    "query": "DFREF-515Z"
+  },
+  {
+    "id": "form-ar-6",
+    "kind": "form",
+    "language": "ar",
+    "layout": "reverse",
+    "split": "test",
+    "synthetic": true,
+    "text": "استمارة / ليلى أمين\nملف تقني: مركز النور\nالخدمة: مركز النور\nالتاريخ: 2026-05-15\nالمرجع: FR-425\nطالب: ليلى أمين\nعلامة الملف: DFREF-516Z",
+    "fields": {
+      "requester": "ليلى أمين",
+      "reference": "FR-425",
+      "date": "2026-05-15",
+      "service": "مركز النور"
+    },
+    "query": "DFREF-516Z"
+  },
+  {
+    "id": "administrative-fr-1",
+    "kind": "administrative",
+    "language": "fr",
+    "layout": "classic",
+    "split": "train",
+    "synthetic": true,
+    "text": "Attestation\nRéférence: ADM-320\nDate: 2026-05-10\nService: Équipe Horizon\nRepère documentaire: DFREF-611Z",
+    "fields": {
+      "reference": "ADM-320",
+      "date": "2026-05-10",
+      "service": "Équipe Horizon"
+    },
+    "query": "DFREF-611Z"
+  },
+  {
+    "id": "administrative-en-2",
+    "kind": "administrative",
+    "language": "en",
+    "layout": "ledger",
+    "split": "train",
+    "synthetic": true,
+    "text": "Administrative notice\nTechnical file: North Lab\nReference: ADM-321\nDate: 2026-05-11\nDepartment: North Lab\nDocument marker: DFREF-612Z",
+    "fields": {
+      "reference": "ADM-321",
+      "date": "2026-05-11",
+      "service": "North Lab"
+    },
+    "query": "DFREF-612Z"
+  },
+  {
+    "id": "administrative-ar-3",
+    "kind": "administrative",
+    "language": "ar",
+    "layout": "letter",
+    "split": "train",
+    "synthetic": true,
+    "text": "شهادة\nالمرجع: ADM-322\nالتاريخ: 2026-05-12\nالخدمة: مركز النور\nعلامة الملف: DFREF-613Z",
+    "fields": {
+      "reference": "ADM-322",
+      "date": "2026-05-12",
+      "service": "مركز النور"
+    },
+    "query": "DFREF-613Z"
+  },
+  {
+    "id": "administrative-fr-4",
+    "kind": "administrative",
+    "language": "fr",
+    "layout": "boxed",
+    "split": "validation",
+    "synthetic": true,
+    "text": "Attestation / Équipe Horizon\nDossier technique: Équipe Horizon\nService: Équipe Horizon\nDate: 2026-05-13\nRéférence: ADM-323\nRepère documentaire: DFREF-614Z",
+    "fields": {
+      "reference": "ADM-323",
+      "date": "2026-05-13",
+      "service": "Équipe Horizon"
+    },
+    "query": "DFREF-614Z"
+  },
+  {
+    "id": "administrative-en-5",
+    "kind": "administrative",
+    "language": "en",
+    "layout": "compact",
+    "split": "test",
+    "synthetic": true,
+    "text": "Administrative notice / Juniper Studio\nDepartment: North Lab\nDate: 2026-05-14\nReference: ADM-324\nDocument marker: DFREF-615Z",
+    "fields": {
+      "reference": "ADM-324",
+      "date": "2026-05-14",
+      "service": "North Lab"
+    },
+    "query": "DFREF-615Z"
+  },
+  {
+    "id": "administrative-ar-6",
+    "kind": "administrative",
+    "language": "ar",
+    "layout": "reverse",
+    "split": "test",
+    "synthetic": true,
+    "text": "شهادة / ليلى أمين\nملف تقني: مركز النور\nالخدمة: مركز النور\nالتاريخ: 2026-05-15\nالمرجع: ADM-325\nعلامة الملف: DFREF-616Z",
+    "fields": {
+      "reference": "ADM-325",
+      "date": "2026-05-15",
+      "service": "مركز النور"
+    },
+    "query": "DFREF-616Z"
+  },
+  {
+    "id": "unknown-fr-1",
+    "kind": "unknown",
+    "language": "fr",
+    "layout": "classic",
+    "split": "train",
+    "synthetic": true,
+    "text": "Notes de la galerie\nPalette: Indigo\nMatière: Verre\nRepère documentaire: DFREF-711Z",
+    "fields": {},
+    "query": "DFREF-711Z"
+  },
+  {
+    "id": "unknown-en-2",
+    "kind": "unknown",
+    "language": "en",
+    "layout": "ledger",
+    "split": "train",
+    "synthetic": true,
+    "text": "Observations on glazes\nTechnical file: North Lab\nPalette: Cobalt\nSurface: Glass\nDocument marker: DFREF-712Z",
+    "fields": {},
+    "query": "DFREF-712Z"
+  },
+  {
+    "id": "unknown-ar-3",
+    "kind": "unknown",
+    "language": "ar",
+    "layout": "letter",
+    "split": "train",
+    "synthetic": true,
+    "text": "ملاحظات عن الألوان\nاللون: أزرق\nالمادة: زجاج\nعلامة الملف: DFREF-713Z",
+    "fields": {},
+    "query": "DFREF-713Z"
+  },
+  {
+    "id": "unknown-fr-4",
+    "kind": "unknown",
+    "language": "fr",
+    "layout": "boxed",
+    "split": "validation",
+    "synthetic": true,
+    "text": "Notes de la galerie / Équipe Horizon\nDossier technique: Équipe Horizon\nMatière: Verre\nPalette: Indigo\nRepère documentaire: DFREF-714Z",
+    "fields": {},
+    "query": "DFREF-714Z"
+  },
+  {
+    "id": "unknown-en-5",
+    "kind": "unknown",
+    "language": "en",
+    "layout": "compact",
+    "split": "test",
+    "synthetic": true,
+    "text": "Observations on glazes / Juniper Studio\nSurface: Glass\nPalette: Cobalt\nDocument marker: DFREF-715Z",
+    "fields": {},
+    "query": "DFREF-715Z"
+  },
+  {
+    "id": "unknown-ar-6",
+    "kind": "unknown",
+    "language": "ar",
+    "layout": "reverse",
+    "split": "test",
+    "synthetic": true,
+    "text": "ملاحظات عن الألوان / ليلى أمين\nملف تقني: مركز النور\nالمادة: زجاج\nاللون: أزرق\nعلامة الملف: DFREF-716Z",
+    "fields": {},
+    "query": "DFREF-716Z"
+  }
+]

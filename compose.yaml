@@ -1,0 +1,165 @@
+# Pile locale privée avec processus et volumes distincts.
+name: docuflow-ai
+x-backend: &backend
+  image: docuflow-backend:local
+  build: ./backend
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://docuflow@db:5432/docuflow
+    PGPASSWORD: ${POSTGRES_PASSWORD:?Définir POSTGRES_PASSWORD dans .env}
+    REDIS_URL: redis://redis:6379/0
+    QUEUE_MODE: celery
+    OLLAMA_URL: ${COMPOSE_OLLAMA_URL:-http://host.docker.internal:11434}
+    TESSERACT_CMD: tesseract
+    TESSDATA_PREFIX: /usr/share/tesseract-ocr/5/tessdata
+    CHROMA_HOST: chroma
+    CHROMA_PORT: 8000
+    EVALUATION_DIR: /srv/docuflow/reports
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    SONAR_HOST_URL: http://sonarqube:9000
+    STORAGE_DIR: /srv/docuflow/data/originals
+  volumes:
+    - originals:/srv/docuflow/data
+    - ./data/evaluation:/srv/docuflow/reports
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: docuflow
+      POSTGRES_USER: docuflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Définir POSTGRES_PASSWORD dans .env}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docuflow -d docuflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  chroma:
+    image: chromadb/chroma:1.3.7
+    environment:
+      ANONYMIZED_TELEMETRY: "FALSE"
+    volumes:
+      - chroma:/data
+  migrate:
+    <<: *backend
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *backend
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  worker:
+    <<: *backend
+    command: ["python", "-m", "celery", "-A", "app.workers.celery_app:celery", "worker", "--loglevel=INFO", "--concurrency=${WORKER_CONCURRENCY:-1}"]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from socket import gethostname; from app.workers.celery_app import celery; raise SystemExit(not celery.control.ping(destination=['celery@' + gethostname()], timeout=8))"]
+      interval: 25s
+      timeout: 25s
+      retries: 4
+      start_period: 30s
+  beat:
+    <<: *backend
+    command: ["python", "-m", "celery", "-A", "app.workers.celery_app:celery", "beat", "--loglevel=INFO", "--schedule=/srv/docuflow/data/celerybeat"]
+    depends_on:
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${WEB_PORT:-5173}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  sonarqube:
+    image: sonarqube:community
+    profiles: ["quality"]
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+      SONAR_UPDATECENTER_ACTIVATE: "false"
+    ports:
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - sonar-data:/opt/sonarqube/data
+      - sonar-extensions:/opt/sonarqube/extensions
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9000/api/system/status | grep -q '\"status\":\"UP\"'"]
+      interval: 15s
+      timeout: 5s
+      retries: 24
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.9.0
+    profiles: ["quality"]
+    command: ["mlflow", "server", "--host", "0.0.0.0", "--backend-store-uri", "sqlite:////mlflow/mlflow.sqlite", "--default-artifact-root", "mlflow-artifacts:/", "--artifacts-destination", "/mlflow/artifacts", "--allowed-hosts", "mlflow:5000,localhost:5000,127.0.0.1:5000"]
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - mlflow:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+  k6:
+    image: grafana/k6:latest
+    profiles: ["load"]
+    user: "0:0"
+    env_file: .env
+    environment:
+      DOCUFLOW_API_URL: http://api:8000
+      DOCUFLOW_TEST_USERNAME: ${ADMIN_USERNAME:-admin}
+      DOCUFLOW_TEST_PASSWORD: ${ADMIN_PASSWORD:?Définir ADMIN_PASSWORD dans .env}
+      K6_REPORT: /reports/k6.json
+    command: ["run", "/quality/api.js"]
+    volumes:
+      - ./quality/k6:/quality:ro
+      - ./data/evaluation:/reports
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  originals:
+  postgres:
+  redis:
+  chroma:
+  sonar-data:
+    name: ${SONAR_DATA_VOLUME:-docuflow-ai_sonar-data}
+    external: ${SONAR_EXTERNAL_VOLUMES:-false}
+  sonar-extensions:
+    name: ${SONAR_EXTENSIONS_VOLUME:-docuflow-ai_sonar-extensions}
+    external: ${SONAR_EXTERNAL_VOLUMES:-false}
+  mlflow:

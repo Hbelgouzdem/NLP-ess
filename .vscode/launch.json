@@ -1,0 +1,35 @@
+{
+  // Lance les exécutables natifs depuis la racine ouverte.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "DocuFlow · FastAPI",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--host", "127.0.0.1", "--port", "8000"],
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/.env",
+      "preLaunchTask": "DocuFlow · Migrations"
+    },
+    {
+      "name": "DocuFlow · Vite (navigateur)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/frontend",
+      "preLaunchTask": "DocuFlow · Vite"
+    },
+    {
+      "name": "DocuFlow · Celery (solo)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "celery",
+      "args": ["-A", "app.workers.celery_app:celery", "worker", "--pool=solo", "--concurrency=1", "--loglevel=INFO"],
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/.env",
+      "env": {"QUEUE_MODE": "celery"},
+      "preLaunchTask": "DocuFlow · Migrations"
+    }
+  ]
+}

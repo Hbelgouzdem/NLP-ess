@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Entrée hors ligne du guide de révision. -->
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guide interactif de révision consacré au déploiement de DocuFlow AI.">
+<title>DevOps &amp; MLOps — Guide de révision</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="assets/icons.js"></script><script defer src="content.js"></script><script defer src="questions.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#accueil"><span class="brand-icon" data-icon="workflow"></span><span>DocuFlow AI <small>Guide de déploiement</small></span></a>
+<div class="progress-block"><div><span>Progression</span><strong id="progress-label">0 / 8</strong></div><progress id="progress" aria-label="Modules révisés" max="8" value="0"></progress></div>
+<nav id="navigation" aria-label="Sommaire"></nav>
+</aside>
+<div class="shell">
+<header class="topbar">
+<button id="menu" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Menu" data-icon="menu"></button>
+<span class="top-label">Révision du module Déploiement</span>
+<div class="tools">
+<button id="search-button" type="button"><span data-icon="search"></span><span>Rechercher</span><kbd>/</kbd></button>
+<button id="theme-button" type="button" aria-label="Activer le mode clair" data-icon="sun"></button>
+<a class="button print-link" href="fiche.html"><span data-icon="printer"></span><span>Fiche PDF</span></a>
+</div>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="footer">DocuFlow AI · DevOps &amp; MLOps <a href="#references">Références</a></footer>
+</div>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<form method="dialog"><h2 id="search-title">Rechercher un concept</h2><button aria-label="Fermer" data-icon="x"></button></form>
+<input id="search" type="search" aria-label="Concept à rechercher" placeholder="Ex. couverture, rollback, ChromaDB" autocomplete="off">
+<div id="search-results" aria-live="polite"></div>
+</dialog>
+<div id="notice" class="notice" role="status" hidden></div>
+<noscript>Activez JavaScript pour afficher les chapitres et les quiz. Consultez GUIDE_REVISION.md pour la version texte.</noscript>
+</body>
+</html>
