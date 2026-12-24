@@ -139,6 +139,27 @@ jobs:
       - uses: ./.github/actions/backend
       - uses: grafana/setup-k6-action@v1
       - run: bash .github/scripts/start-ci-api.sh k6
+      - name: Indexer la facture synthétique avant la charge
+        run: |
+          api=http://127.0.0.1:8000/api
+          token=$(curl --fail --silent --show-error \
+            --data-urlencode "username=$DOCUFLOW_TEST_USERNAME" \
+            --data-urlencode "password=$DOCUFLOW_TEST_PASSWORD" "$api/auth/login" | jq -er .access_token)
+          echo "::add-mask::$token"
+          auth="Authorization: Bearer $token"
+          document=$(curl --fail --silent --show-error -H "$auth" \
+            -F 'files=@samples/pdf/invoice-en-2.pdf;type=application/pdf' \
+            -F 'synthetic=true' "$api/batches" | jq -er '.documents[0].id')
+          for attempt in {1..30}; do
+            status=$(curl --fail --silent --show-error -H "$auth" "$api/documents/$document" | jq -er .status)
+            case "$status" in
+              review) exit 0 ;;
+              failed|cancelled) break ;;
+            esac
+            sleep 1
+          done
+          echo "Le document synthétique n’a pas été indexé ($status)." >&2
+          exit 1
       - run: k6 run -e K6_DURATION=8s quality/k6/api.js
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
