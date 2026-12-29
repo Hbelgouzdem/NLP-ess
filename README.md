@@ -2,6 +2,8 @@
 
 DocuFlow AI est une application EMSI de traitement documentaire local. Elle conserve les originaux, vérifie des champs structurés à partir de preuves, et exécute des workflows après revue humaine. Interface française avec bascule anglaise.
 
+Le [guide de soutenance](output/pdf/DocuFlow-guide-soutenance.pdf) rassemble les preuves de test, les repères de code, le déploiement Azure et les commandes GitHub Actions.
+
 ## Démarrer avec Docker Desktop
 
 1. Ouvrir le dossier racine `NLP-ess` dans VS Code.
@@ -23,6 +25,10 @@ npm.cmd --prefix frontend ci
 ```
 
 Sélectionner `.venv/Scripts/python.exe` via **Python: Select Interpreter**. Démarrer **DocuFlow · FastAPI**, puis **DocuFlow · Vite (navigateur)** dans **Exécuter et déboguer**. Utiliser `QUEUE_MODE=celery` et un Redis accessible avant de lancer **DocuFlow · Celery (solo)**. La plateforme Windows native est utilisée pour le développement. Compose fournit PostgreSQL et Celery avec reprise de la file.
+
+## Déployer sur Azure
+
+La [procédure Azure](docs/azure.md) reprend la pile Docker Compose sur une VM Ubuntu. L'interface de démonstration s'ouvre via un tunnel SSH.
 
 ## Ollama local
 
@@ -49,5 +55,9 @@ Ces deux modèles occupent environ 2,2 Go, hors cache, conteneurs et bases. Pré
 - **Connexion refusée** — vérifier `/ready`, les migrations, les ports 5173/8000 et la configuration de l'administrateur.
 - **Téléversement refusé** — ouvrir le lot pour lire le motif. Vérifier le format réel, la taille, le nombre de pages et le chiffrement.
 - **Pas de texte sur une numérisation** — vérifier `tesseract --list-langs` et le Centre IA. Les PDF avec texte intégré restent exploitables si le moteur OCR manque.
+
+## Contribuer
+
+Écrire les identifiants en anglais et la documentation et les commentaires en français. Utiliser les exemples synthétiques pour les tests. Garder les originaux, l'historique de traitement et les secrets dans les emplacements privés prévus. Les actions externes nécessitent une approbation et laissent une trace d'audit. Appliquer le périmètre SQL avant toute recherche ChromaDB et vérifier les citations dans le texte indexé.
 
 Voir [architecture](docs/architecture.md), [API](docs/api.md), [méthodologie IA](docs/ai.md), [tests](docs/tests.md) et [laboratoire d'évaluation et qualité](docs/quality.md).

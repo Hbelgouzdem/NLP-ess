@@ -1,0 +1,41 @@
+# Démonstration Azure sur une seule VM. Accès web et API par tunnel SSH.
+services:
+  db:
+    restart: unless-stopped
+  redis:
+    restart: unless-stopped
+  chroma:
+    restart: unless-stopped
+  api:
+    restart: unless-stopped
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      PRIVATE_MODE: "true"
+  worker:
+    restart: unless-stopped
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      PRIVATE_MODE: "true"
+  beat:
+    restart: unless-stopped
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      PRIVATE_MODE: "true"
+  frontend:
+    restart: unless-stopped
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    environment:
+      OLLAMA_NO_CLOUD: "1"
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:1.5b}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-bge-m3}
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+volumes:
+  ollama:
