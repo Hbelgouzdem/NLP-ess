@@ -1,0 +1,79 @@
+[
+  {
+    "id": "scene_01_intro",
+    "title": "Introduction",
+    "audio": "C:\\Users\\houss\\Desktop\\NLP-ess\\demo_video\\audio\\scene_01_intro.mp3",
+    "duration": 14.86,
+    "start": 0.0
+  },
+  {
+    "id": "scene_02_problem",
+    "title": "Problem and Solution",
+    "audio": "C:\\Users\\houss\\Desktop\\NLP-ess\\demo_video\\audio\\scene_02_problem.mp3",
+    "duration": 36.19,
+    "start": 15.459999999999999
+  },
+  {
+    "id": "scene_03_architecture",
+    "title": "Project Architecture",
+    "audio": "C:\\Users\\houss\\Desktop\\NLP-ess\\demo_video\\audio\\scene_03_architecture.mp3",
+    "duration": 59.23,
+    "start": 52.25
+  },
+  {
+    "id": "scene_04_overview",
+    "title": "Application Overview",
+    "audio": "C:\\Users\\houss\\Desktop\\NLP-ess\\demo_video\\audio\\scene_04_overview.mp3",
+    "duration": 45.5,
+    "start": 112.08
+  },
+  {
+    "id": "scene_05_invoice_pipeline",
+    "title": "Complete Document Processing \u2014 Invoice",
+    "audio": "C:\\Users\\houss\\Desktop\\NLP-ess\\demo_video\\audio\\scene_05_invoice_pipeline.mp3",
+    "duration": 69.67,
+    "start": 158.18
+  },
+  {
+    "id": "scene_06_multi_docs",
+    "title": "Multiple Document Types & Error Handling",
+    "audio": "C:\\Users\\houss\\Desktop\\NLP-ess\\demo_video\\audio\\scene_06_multi_docs.mp3",
+    "duration": 64.44,
+    "start": 228.45
+  },
+  {
+    "id": "scene_07_nlp_genai",
+    "title": "NLP and Generative AI",
+    "audio": "C:\\Users\\houss\\Desktop\\NLP-ess\\demo_video\\audio\\scene_07_nlp_genai.mp3",
+    "duration": 70.73,
+    "start": 293.49
+  },
+  {
+    "id": "scene_08_management",
+    "title": "Document Management & AI Assistant",
+    "audio": "C:\\Users\\houss\\Desktop\\NLP-ess\\demo_video\\audio\\scene_08_management.mp3",
+    "duration": 51.86,
+    "start": 364.82
+  },
+  {
+    "id": "scene_09_api",
+    "title": "Backend and REST API",
+    "audio": "C:\\Users\\houss\\Desktop\\NLP-ess\\demo_video\\audio\\scene_09_api.mp3",
+    "duration": 42.53,
+    "start": 417.28
+  },
+  {
+    "id": "scene_10_features",
+    "title": "Additional Functionalities",
+    "audio": "C:\\Users\\houss\\Desktop\\NLP-ess\\demo_video\\audio\\scene_10_features.mp3",
+    "duration": 54.89,
+    "start": 460.40999999999997
+  },
+  {
+    "id": "scene_11_conclusion",
+    "title": "Conclusion",
+    "audio": "C:\\Users\\houss\\Desktop\\NLP-ess\\demo_video\\audio\\scene_11_conclusion.mp3",
+    "duration": 18.91,
+    "start": 515.9
+  }
+]

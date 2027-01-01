@@ -4,6 +4,18 @@ Le moteur lit d'abord le texte PDF incorporé. Une page pauvre en texte ou conte
 
 La classification déterministe additionne des indices FR/EN/AR. LayoutLMv3 demande un checkpoint local compatible, son préprocesseur et ses correspondances de labels. Installer `torch`, `transformers` et `safetensors` dans l'environnement du worker pour cette option. Le notebook de recherche décrit l'entraînement sur annotations synthétiques et ses limites. L'inférence utilise les mots, l'image et les coordonnées, avec budget de 512 jetons.
 
+## Activation locale avec Docker
+
+Le fichier `compose.models.yaml` monte `data/models` en lecture seule dans l'API et le worker. Il attend les répertoires `PP-OCRv5_mobile_det`, `latin_PP-OCRv5_mobile_rec` et `layout-rvl`. Le premier profil fournit l'OCR pour le texte latin, dont le français. Tesseract reste disponible pour les autres écritures. Le checkpoint RVL-CDIP propose une classe que DocuFlow adopte quand elle concorde avec la classification métier ou complète un type inconnu.
+
+```powershell
+docker compose build api
+docker build -t docuflow-backend:models -f backend/Dockerfile.models backend
+docker compose -f compose.yaml -f compose.models.yaml up -d --no-build --wait api worker frontend
+```
+
+Les poids restent hors Git. Sources des modèles : [PP-OCRv5 détection](https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det), [PP-OCRv5 reconnaissance latine](https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec), [LayoutLMv3 RVL-CDIP](https://huggingface.co/davidhajdu/fine-tuned-rvl-cdip) et [préprocesseur LayoutLMv3](https://huggingface.co/microsoft/layoutlmv3-base).
+
 Le mode rapide applique les règles et indexe le texte lexicalement. Le mode complet appelle Ollama avec un schéma JSON, puis valide la sortie avec Pydantic. Le repli est enregistré par tentative. Un champ renseigné sans source suffisante reste visible pour revue. Le signal de preuve combine une occurrence textuelle, sa région et la confiance native lorsqu'elle existe. Il ne s'agit pas d'une probabilité calibrée. [API Ollama et sorties structurées](https://github.com/ollama/ollama/blob/main/docs/api.md)
 
 Commandes facultatives dans l'environnement du worker, pour activer les fournisseurs configurés.

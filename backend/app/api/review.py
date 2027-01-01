@@ -3,7 +3,9 @@
 import csv
 import io
 import json
+from html import escape
 
+import pymupdf
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import Response
 from pydantic import ValidationError
@@ -36,6 +38,28 @@ def export_content(doc: Document, format: str):
     """Sérialise les champs corrigés, preuves, pages et statut."""
     if format == "json":
         return json.dumps(serialize(doc), ensure_ascii=False, default=str, indent=2).encode()
+    if format == "pdf":
+        fields = []
+        for key, value in doc.fields.items():
+            if value is not None:
+                text = (
+                    json.dumps(value, ensure_ascii=False, default=str)
+                    if isinstance(value, (list, dict))
+                    else str(value)
+                )
+                fields.append(f"<p><b>{escape(key)}</b><br>{escape(text)}</p>")
+        body = "".join(fields) or "<p>Aucun champ extrait.</p>"
+        story = pymupdf.Story(
+            f"<h1>Résultat documentaire</h1><p>{escape(doc.name)}</p><p>Type · {escape(doc.kind)}</p>{body}",
+            user_css="body {font-size: 11pt; overflow-wrap: anywhere} h1 {color: #11665d; font-size: 19pt}",
+        )
+        buffer = io.BytesIO()
+        writer = pymupdf.DocumentWriter(buffer)
+        page = pymupdf.paper_rect("a4")
+        content = page + (44, 44, -44, -44)
+        story.write(writer, lambda _number, _filled: (page, content, None))
+        writer.close()
+        return buffer.getvalue()
     buffer = io.StringIO()
     writer = csv.writer(buffer)
     writer.writerow(["field", "value", "support", "pages"])
@@ -56,13 +80,14 @@ def export_content(doc: Document, format: str):
 def export_document(doc_id: str, format: str, db: DB, actor: Actor):
     """Exporte un document auquel le compte a accès."""
     doc = document(db, actor, doc_id)
-    if format not in {"csv", "json"}:
+    media = {"csv": "text/csv", "json": "application/json", "pdf": "application/pdf"}
+    if format not in media:
         raise HTTPException(404, "Format d'export inconnu")
     record(db, actor.id, "document.exported", doc.id, format=format)
     db.commit()
     return Response(
         export_content(doc, format),
-        media_type="text/csv" if format == "csv" else "application/json",
+        media_type=media[format],
         headers={
             "Content-Disposition": f'attachment; filename="{doc.id}.{format}"',
             "Cache-Control": "private, no-store",

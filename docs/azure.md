@@ -61,3 +61,12 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:15173:127.0.0.1:5173 `
 Ouvrir <http://127.0.0.1:15173>. Vérifier <http://127.0.0.1:18000/ready>, puis se connecter et importer un PDF synthétique depuis `samples/pdf`. Attendre le traitement par Celery, ouvrir une preuve dans le document et rechercher une référence dans l'assistant. L'activité et la revue conservent l'historique de ces opérations.
 
 Après la démonstration, `az vm deallocate --resource-group $group --name $vm` arrête la facturation du calcul. Le disque et l'adresse IP peuvent rester facturés. Pour reprendre, utiliser `az vm start --resource-group $group --name $vm` et rouvrir le tunnel.
+
+## Adresse HTTPS de la démonstration existante
+
+La VM de démonstration dispose aussi d'un nom DNS Azure et d'un proxy Caddy. Le proxy écoute sur les ports 80 et 443, redirige HTTP vers HTTPS et transmet les requêtes au frontend sur la boucle locale de la VM. La configuration du proxy est installée sur la VM dans `/opt/docuflow-public/Caddyfile`. Le navigateur accède à l'application sans tunnel et la consultation des documents exige une session authentifiée.
+
+- [Application de démonstration](https://docuflow-demo-hbelgouzdem.belgiumcentral.cloudapp.azure.com/)
+- [Sonde de disponibilité](https://docuflow-demo-hbelgouzdem.belgiumcentral.cloudapp.azure.com/ready)
+
+Pour mettre à jour l'application sur cette VM, utiliser la procédure de transfert et de démarrage ci-dessus. La publication des images par GitHub Actions et le déploiement sur la VM sont deux opérations distinctes.

@@ -1,5 +1,5 @@
 /** Cadre de navigation, authentification et commandes globales. */
-import { Activity, Bell, Bot, ChevronRight, Command, FileStack, FlaskConical, GitBranch, History, LayoutDashboard, LogOut, Menu, Moon, ScanLine, Search, Settings2, Sparkles, Sun, Upload, X } from 'lucide-react'
+import { Activity, Bell, Bot, ChevronRight, Command, FileStack, FlaskConical, History, LayoutDashboard, LogOut, Menu, Moon, ScanLine, Search, Settings2, Sparkles, Sun, Upload, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { api, token } from '../api/client'
@@ -14,14 +14,12 @@ import { useLocale } from '../lib/locale'
 import type { Audit, Models, User } from '../types/contracts'
 
 const Overview=lazy(()=>import('../features/Overview').then(module=>({default:module.Overview})))
-const Workflows=lazy(()=>import('../features/Workflows').then(module=>({default:module.Workflows})))
 
 const pages=[
   ['/', 'Vue d’ensemble','Overview', LayoutDashboard],
   ['/documents','Documents','Documents',FileStack],
   ['/batches','Lots','Batches',FileStack],
   ['/review','Revue IA','AI review',ScanLine],
-  ['/workflows','Workflows','Workflows',GitBranch],
   ['/assistant','Assistant IA','AI assistant',Sparkles],
   ['/models','Centre IA','Model center',Bot],
   ['/analytics','Analytique','Analytics',Activity],
@@ -95,7 +93,6 @@ function Workspace({user,logout}:{user:User;logout:()=>void}){
         <Route path="/batches" element={<Batches user={user} upload={openUpload} revision={revision}/>}/>
         <Route path="/review" element={<Documents key="review" user={user} upload={openUpload} reviewOnly/>}/>
         <Route path="/review/:id" element={<ReviewStudio user={user}/>}/>
-        <Route path="/workflows" element={<Workflows user={user}/>}/>
         <Route path="/assistant" element={<Assistant/>}/>
         <Route path="/models" element={<ModelCenter user={user}/>}/>
         <Route path="/analytics" element={<Overview analytics/>}/>

@@ -30,7 +30,3 @@ export type Models = {
 }
 export type Hit = {document_id: string; name: string; page: number; excerpt: string; match: string; offset: number}
 export type SearchResult = {hits: Hit[]; mode: string; status?: string; citations?: Hit[]; answer?: string; llm_model?: string}
-export type FlowNode = {id: string; type: string; label: string; x: number; y: number; format?: string; kind?: string | null; url?: string | null}
-export type FlowEdge = {source: string; target: string; branch: string}
-export type Flow = {id?: string; version?: number; name: string; enabled: boolean; graph: {nodes: FlowNode[]; edges: FlowEdge[]}}
-export type Run = {id: string; document_id: string; workflow_id: string; version: number; status: string; steps: Record<string, {state: string; reason?: string; artifact?: string}>; created_at: string}

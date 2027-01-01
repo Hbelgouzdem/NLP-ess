@@ -11,7 +11,7 @@ Swagger interactif sur `/docs`, contrat OpenAPI sur `/openapi.json`. Toutes les 
 | `GET /documents/{id}/original`, `GET /documents/{id}/pages/{n}/preview` | Original privé et rendu JPEG, `thumbnail=true` disponible |
 | `POST /documents/{id}/jobs/{retry\|cancel}` | Relance d'un échec ou annulation d'un job en attente |
 | `POST /documents/{id}/review`, `GET /documents/{id}/history` | Correction ou décision, historique |
-| `GET /documents/{id}/export/{json\|csv}` | Export privé des résultats |
+| `GET /documents/{id}/export/{json\|csv\|pdf}` | Export privé des résultats |
 | `PUT/DELETE /documents/{id}/share/{user_id}` | Accorder ou révoquer un partage |
 | `POST /search`, `POST /ask` | JSON `query`, `document_id`, `collection`, `semantic`, `limit` |
 | `GET/POST /workflows`, `PUT /workflows/{id}` | Graphes versionnés |

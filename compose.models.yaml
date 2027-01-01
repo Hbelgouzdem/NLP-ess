@@ -1,0 +1,20 @@
+# Surcharge locale. Les poids sont montés en lecture seule.
+x-models: &models
+  image: docuflow-backend:models
+  environment:
+    HF_HUB_OFFLINE: "1"
+    PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK: "True"
+    PADDLE_LANGUAGE: "fr"
+    PADDLE_SPEED_DET_DIR: /opt/docuflow-models/PP-OCRv5_mobile_det
+    PADDLE_QUALITY_DET_DIR: /opt/docuflow-models/PP-OCRv5_mobile_det
+    PADDLE_SPEED_REC_DIR: /opt/docuflow-models/latin_PP-OCRv5_mobile_rec
+    PADDLE_QUALITY_REC_DIR: /opt/docuflow-models/latin_PP-OCRv5_mobile_rec
+    LAYOUT_CHECKPOINT: /opt/docuflow-models/layout-rvl
+    LAYOUT_LABELS: '{"0":"unknown","1":"unknown","2":"form","3":"unknown","4":"form","5":"unknown","6":"unknown","7":"unknown","8":"invoice","9":"unknown","10":"unknown","11":"unknown","12":"unknown","13":"unknown","14":"unknown","15":"cv"}'
+  volumes:
+    - ./data/models:/opt/docuflow-models:ro
+services:
+  api:
+    <<: *models
+  worker:
+    <<: *models

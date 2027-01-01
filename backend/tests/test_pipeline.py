@@ -71,6 +71,10 @@ def test_batch_review_workflow_and_search(client, headers, invoice):
     assert artifact.status_code == 200 and b"Corrected customer" in artifact.content
     exported = client.get(f"/api/documents/{key}/export/json", headers=headers)
     assert exported.json()["synthetic"] is True
+    pdf_export = client.get(f"/api/documents/{key}/export/pdf", headers=headers)
+    assert pdf_export.headers["content-type"] == "application/pdf"
+    with pymupdf.open(stream=pdf_export.content, filetype="pdf") as report:
+        assert "55.50" in report[0].get_text()
     result = client.post(
         "/api/search", headers=headers, json={"query": "DFREF-112Z", "collection": "integration", "semantic": False}
     )

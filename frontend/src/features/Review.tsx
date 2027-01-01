@@ -87,7 +87,7 @@ export function ReviewStudio({user}:{user:User}) {
   return <>
     <Link to="/review" className="text-link"><ArrowLeft size={15}/>{t('File de revue','Review queue')}</Link>
     <Heading title={doc.name} description={label(doc.kind,t)+(doc.synthetic?' · '+t('Données synthétiques','Synthetic data'):'')}
-      actions={<><Badge value={doc.status}/><Button onClick={()=>void file('original')}><Download size={15}/>{t('Original','Original')}</Button><Button disabled={!processed} onClick={()=>void file('csv')}>CSV</Button><Button disabled={!processed} onClick={()=>void file('json')}>JSON</Button></>}/>
+      actions={<><Badge value={doc.status}/><Button onClick={()=>void file('original')}><Download size={15}/>{t('Original','Original')}</Button><Button disabled={!processed} onClick={()=>void file('csv')}>CSV</Button><Button disabled={!processed} onClick={()=>void file('json')}>JSON</Button><Button disabled={!processed} onClick={()=>void file('pdf')}>PDF</Button></>}/>
     <ErrorBox message={error||info.error}/>{notice&&<p className="success" role="status">{notice}</p>}
     {doc.errors.map((entry,index)=><ErrorBox key={index} message={entry.message}/>)}
     <div className="review-grid">

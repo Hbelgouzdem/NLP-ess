@@ -1,63 +1,125 @@
-# DocuFlow AI
+# DocuFlow AI — Intelligent Document Processing & Business Automation
 
-DocuFlow AI est une application EMSI de traitement documentaire local. Elle conserve les originaux, vérifie des champs structurés à partir de preuves, et exécute des workflows après revue humaine. Interface française avec bascule anglaise.
+**Groupe 1 · EMSI Marrakech**
 
-Le [guide de soutenance](output/pdf/DocuFlow-guide-soutenance.pdf) rassemble les preuves de test, les repères de code, le déploiement Azure et les commandes GitHub Actions.
+## 1. Présentation
 
-## Démarrer avec Docker Desktop
+DocuFlow AI transforme des documents bruts en données structurées, vérifiables et exportables. L'interface relie chaque champ étayé à sa source et soumet les décisions métier à une revue humaine.
 
-1. Ouvrir le dossier racine `NLP-ess` dans VS Code.
-2. Copier `.env.example` dans `.env`. Renseigner `JWT_SECRET` (32 caractères aléatoires minimum), `ADMIN_PASSWORD` (12 caractères minimum) et `POSTGRES_PASSWORD`. Un `.env` local déjà présent peut servir à la démonstration.
-3. Démarrer Docker Desktop, puis choisir **Terminal → Exécuter la tâche → DocuFlow · Compose dev stack** ou lancer `docker compose up --build` à la racine.
-4. Ouvrir <http://localhost:5173> et se connecter avec les valeurs `ADMIN_USERNAME` et `ADMIN_PASSWORD`. Swagger est disponible sur <http://localhost:8000/docs>.
+## 2. Contexte et problématique
 
-Pour lancer Compose pendant que le mode natif utilise déjà les ports par défaut, définir `API_PORT=8001` et `WEB_PORT=5174` dans l'environnement du terminal avant `docker compose up --build`.
+La saisie manuelle de factures et de formulaires prend du temps et rend difficile la vérification de l'origine des valeurs. Les PDF textuels, les scans et les photos nécessitent des mécanismes de lecture différents.
 
-## Déboguer en natif sous Windows
+## 3. Objectifs
 
-Prérequis Python 3.11/3.12, Node.js 22.12+ ou 24 et Tesseract 5 avec `eng`, `fra`, `ara` et `osd`. Ajouter Tesseract au PATH ou définir `TESSERACT_CMD=C:/Program Files/Tesseract-OCR/tesseract.exe`. Pour des packs installés dans un autre dossier, renseigner son chemin absolu dans `TESSDATA_PREFIX`. Le mode natif par défaut utilise SQLite et un worker borné dans le processus API.
+Automatiser la lecture, conserver les originaux, rendre les erreurs visibles et fournir des résultats exportables avec un historique des opérations.
+
+## 4. Fonctionnalités implémentées
+
+- Import par lots de PDF, PNG, JPEG et TIFF, avec validation du contenu et retour par fichier.
+- Tableau de bord alimenté par l'API, suivi des lots depuis le parcours d'import, recherche documentaire et revue.
+- Lecture de PDF textuels, OCR de pages numérisées, extraction de champs, preuves et corrections.
+- Téléchargement de l'original et exports JSON, CSV et PDF des champs structurés.
+- Historique et contrôle d'accès SQL. Automatisation interne et outils de QA accessibles via les API et la CI.
+
+## 5. Architecture générale
+
+React → Nginx → FastAPI → PostgreSQL, avec Redis et Celery pour les tâches en arrière-plan. Ollama exécute l'inférence et les embeddings sur l'hôte qui héberge le modèle. ChromaDB conserve les vecteurs. Consultez [l'architecture](docs/architecture.md) et [l'API](docs/api.md).
+
+## 6. Pipeline documentaire
+
+Import → contrôle et prétraitement → lecture PDF ou OCR → classification → extraction par règles et, en mode complet, par Ollama → vérification des champs et des preuves → stockage, revue et export. Une pièce dont aucun texte n'est exploitable passe en échec. Les erreurs de page restent visibles dans une pièce partiellement exploitable.
+
+## 7. Technologies
+
+React, TypeScript, Vite, Tailwind CSS et Lucide. FastAPI, Pydantic, SQLAlchemy, Alembic et PyMuPDF. PostgreSQL en Compose, SQLite en développement natif, Redis, Celery, Tesseract, Ollama, LangChain et ChromaDB. pytest, Ruff, Vitest, Playwright, SonarQube, RAGAS, k6, MLflow et GitHub Actions assurent les vérifications. PaddleOCR et LayoutLMv3 demandent une installation et des poids compatibles.
+
+## 8. Structure du dépôt
+
+| Dossier | Contenu |
+|---|---|
+| `frontend/` | Application React et tests navigateur |
+| `backend/` | API, migrations, traitement et tests |
+| `deploy/azure/` | Configuration et démarrage sur Azure |
+| `docs/` | Architecture, installation, API et qualité |
+| `presentation/` | Script et préparation de la soutenance |
+| `samples/` | Corpus synthétique et PDF de démonstration |
+| `.github/`, `quality/` | CI et test de charge |
+
+## 9. Prérequis
+
+Docker Desktop ou Docker Engine avec Compose v2, Ollama pour le mode complet et assez de mémoire pour les modèles. Le développement natif requiert Python 3.11/3.12, Node.js 22.12+ ou 24 et Tesseract 5.
+
+## 10. Variables d'environnement
+
+Copier `.env.example` vers `.env`. Définir une valeur aléatoire d'au moins 32 caractères pour `JWT_SECRET`, un `ADMIN_PASSWORD` d'au moins 12 caractères et `POSTGRES_PASSWORD`. Garder `.env` privé. `PRIVATE_MODE=true` désactive les intégrations externes par défaut. `COMPOSE_OLLAMA_URL` désigne le serveur Ollama depuis les conteneurs.
+
+## 11. Installation et lancement
+
+Depuis la racine, sous PowerShell.
 
 ```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
-npm.cmd --prefix frontend ci
-.\.venv\Scripts\python.exe -m alembic -c backend/alembic.ini upgrade head
+Copy-Item .env.example .env
+# Renseigner les trois secrets dans .env avant le démarrage.
+docker compose up -d --build --wait
+docker compose ps
 ```
 
-Sélectionner `.venv/Scripts/python.exe` via **Python: Select Interpreter**. Démarrer **DocuFlow · FastAPI**, puis **DocuFlow · Vite (navigateur)** dans **Exécuter et déboguer**. Utiliser `QUEUE_MODE=celery` et un Redis accessible avant de lancer **DocuFlow · Celery (solo)**. La plateforme Windows native est utilisée pour le développement. Compose fournit PostgreSQL et Celery avec reprise de la file.
+Ouvrir <http://127.0.0.1:5173> et vérifier <http://127.0.0.1:8000/ready>. Voir [installation](docs/installation.md) et [Azure](docs/azure.md) pour les variantes.
 
-## Déployer sur Azure
+## 12. Modèle local
 
-La [procédure Azure](docs/azure.md) reprend la pile Docker Compose sur une VM Ubuntu. L'interface de démonstration s'ouvre via un tunnel SSH.
-
-## Ollama local
-
-Démarrer Ollama via l'application ou `ollama serve`, puis installer les modèles séparément.
+Démarrer Ollama, puis précharger les modèles.
 
 ```powershell
 ollama pull qwen2.5:1.5b
 ollama pull bge-m3
 ```
 
-Ces deux modèles occupent environ 2,2 Go, hors cache, conteneurs et bases. Prévoir au moins 8 Go de RAM pour le développement natif et 16 Go pour utiliser Docker et Ollama ensemble. Les besoins réels augmentent avec le contexte, le nombre de modèles chargés et la concurrence. Pour Docker, `COMPOSE_OLLAMA_URL` pointe par défaut vers `http://host.docker.internal:11434`. Si la connexion échoue, vérifier cette adresse et l'interface d'écoute d'Ollama dans le réseau privé. Le mode rapide traite les documents sans Ollama.
+Qwen extrait des champs et peut répondre à partir d'extraits autorisés. BGE-M3 sert aux embeddings. L'application utilise les règles et la recherche lexicale lorsque les modèles sont indisponibles.
 
-## Démonstration en cinq minutes
+## 13. Guide d'utilisation
 
-1. Ouvrir `samples/pdf` pour les trois pièces de démonstration. Depuis `backend`, lancer `..\.venv\Scripts\python.exe -m app.evaluation.samples --output ../data/samples` pour rendre le corpus complet.
-2. Importer `invoice-en-2.pdf` et un fichier volontairement invalide dans un même lot. Cocher **Données synthétiques** et saisir une collection.
-3. Ouvrir la facture, cliquer sur la source du total, corriger le client et conserver une note. Créer un workflow avec le graphe proposé, lui donner un nom et l'exécuter. Approuver la pièce, puis vérifier l'exécution et télécharger l'export.
-4. Rechercher `DFREF-112Z` dans l'assistant et ouvrir la page source. Interroger le modèle local sur le total. Le Centre IA expose aussi des sondes LLM et embeddings.
-5. Vérifier l'activité, les indicateurs et l'historique d'une correction.
+Se connecter, importer une pièce dans **Documents**, puis l'ouvrir dans **Traitement et extraction**. Consulter le texte et les preuves, corriger les champs si nécessaire et exporter le résultat. **Historique** présente les événements. La recherche globale ouvre l'assistant et **Paramètres** permet d'ajuster la langue ou le thème.
 
-## Diagnostic
+## 14. Exemples
 
-- **Configuration Compose introuvable** — exécuter la commande dans le dossier contenant `compose.yaml`, ou utiliser la tâche VS Code.
-- **Connexion refusée** — vérifier `/ready`, les migrations, les ports 5173/8000 et la configuration de l'administrateur.
-- **Téléversement refusé** — ouvrir le lot pour lire le motif. Vérifier le format réel, la taille, le nombre de pages et le chiffrement.
-- **Pas de texte sur une numérisation** — vérifier `tesseract --list-langs` et le Centre IA. Les PDF avec texte intégré restent exploitables si le moteur OCR manque.
+Importer `samples/pdf/invoice-en-2.pdf` comme donnée synthétique. Vérifier le total attendu de **55,50**, ouvrir sa preuve et retrouver la référence `DFREF-112Z` via la recherche. Les valeurs démontrées proviennent de cette facture.
 
-## Contribuer
+## 15. Tests
 
-Écrire les identifiants en anglais et la documentation et les commentaires en français. Utiliser les exemples synthétiques pour les tests. Garder les originaux, l'historique de traitement et les secrets dans les emplacements privés prévus. Les actions externes nécessitent une approbation et laissent une trace d'audit. Appliquer le périmètre SQL avant toute recherche ChromaDB et vérifier les citations dans le texte indexé.
+```powershell
+.\.venv\Scripts\python.exe -m ruff check backend
+.\.venv\Scripts\python.exe -m pytest -c backend/pytest.ini
+npm.cmd --prefix frontend test
+npm.cmd --prefix frontend run build
+```
 
-Voir [architecture](docs/architecture.md), [API](docs/api.md), [méthodologie IA](docs/ai.md), [tests](docs/tests.md) et [laboratoire d'évaluation et qualité](docs/quality.md).
+La [procédure qualité](docs/quality.md) décrit Playwright, les rapports, SonarQube, RAGAS, k6 et MLflow. La CI publie des images sur GHCR. La mise à jour de la VM s'effectue avec Compose.
+
+## 16. Difficultés et solutions
+
+Les PNG transparents sont composités sur fond blanc. Les PDF mixtes combinent texte natif et OCR. Les erreurs de lecture sont rattachées à la page concernée. Les valeurs proposées par Ollama doivent être étayées par le texte avant de remplacer celles issues des règles. Une empreinte sert à signaler les doublons tout en conservant les originaux et l'historique.
+
+## 17. Limites et améliorations
+
+La lecture dépend de la qualité du scan, des langues OCR et des modèles installés. Certains documents restent à corriger humainement. La classification couvre les types déclarés dans les schémas et les règles. Le PDF exporte une synthèse de champs. L'interface ne propose pas la suppression définitive des documents.
+
+## 18. Répartition des tâches
+
+- Houssam Belgouzdem — **contributions individuelles à compléter**.
+- Zineb Zioual — **contributions individuelles à compléter**.
+
+La [répartition des interventions](presentation/REPARTITION_INTERVENTIONS.md) propose un déroulé oral indépendant des contributions à confirmer.
+
+## 19. Vidéo de présentation
+
+**[INSÉRER ICI LE LIEN GOOGLE DRIVE DE LA VIDÉO]**
+
+Vérifier depuis une fenêtre privée que le professeur peut ouvrir la vidéo sans demande d'autorisation. Le [script de tournage](presentation/SCRIPT_VIDEO_FR.md) prépare la vidéo.
+
+## 20. Informations du groupe
+
+- **Groupe 1 · EMSI Marrakech**
+- **Houssam Belgouzdem** — Représentant
+- **Zineb Zioual** — Membre

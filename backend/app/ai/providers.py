@@ -31,7 +31,7 @@ def paddle_info():
     ready = bool(
         package_version("paddlepaddle")
         and package_version("paddleocr")
-        and all(path and Path(path).is_dir() for path in paths)
+        and all(_paddle_model_present(path) for path in paths)
     )
     return {
         "ready": ready,
@@ -46,6 +46,16 @@ def paddle_info():
 def _paddle_paths(profile):
     cfg = settings()
     return getattr(cfg, f"paddle_{profile}_det_dir"), getattr(cfg, f"paddle_{profile}_rec_dir")
+
+
+def _paddle_model_present(path):
+    """Vérifie la présence du graphe et des poids d’inférence."""
+    if not path:
+        return False
+    folder = Path(path)
+    return (folder / "inference.pdiparams").is_file() and any(
+        (folder / name).is_file() for name in ("inference.json", "inference.pdmodel")
+    )
 
 
 @lru_cache(maxsize=2)
@@ -70,7 +80,7 @@ def paddle_ocr(image, profile=None):
     cfg = settings()
     profile = profile or cfg.ocr_profile
     det, rec = _paddle_paths(profile)
-    if not all(path and Path(path).is_dir() for path in (det, rec)):
+    if not all(_paddle_model_present(path) for path in (det, rec)):
         raise RuntimeError("Modèles Paddle locaux absents")
     img = cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR)
     with _lock:

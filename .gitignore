@@ -19,3 +19,5 @@ evaluation.json
 .scannerwork/
 mlruns/
 mlflow.db
+demo_video/scripts/_fast_en/
+demo_video/scripts/_build/

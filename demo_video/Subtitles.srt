@@ -1,0 +1,347 @@
+1
+00:00:00,000 --> 00:00:06,414
+Hello everyone. Today, I am going to present DocuFlow AI, an intelligent document processing platform
+
+2
+00:00:06,414 --> 00:00:14,161
+that uses natural language processing and generative artificial intelligence to automate document analysis and information
+
+3
+00:00:14,161 --> 00:00:14,860
+extraction.
+
+4
+00:00:15,460 --> 00:00:21,598
+Every day, companies handle hundreds of invoices, receipts, contracts, and administrative forms.
+
+5
+00:00:21,598 --> 00:00:26,266
+Processing these documents manually is slow, repetitive, and error-prone.
+
+6
+00:00:26,266 --> 00:00:31,765
+It is also very difficult to trace where a number came from, especially when documents
+
+7
+00:00:31,765 --> 00:00:35,090
+are scanned images or written in multiple languages.
+
+8
+00:00:35,090 --> 00:00:41,931
+DocuFlow AI solves this problem by running a complete, private, and verifiable automation pipeline entirely
+
+9
+00:00:41,931 --> 00:00:48,581
+on local infrastructure. Sensitive files never leave the machine, and every extracted value stays linked
+
+10
+00:00:48,581 --> 00:00:51,650
+to its exact visual source on the original page.
+
+11
+00:00:52,250 --> 00:00:56,719
+Let's look at the actual architecture powering DocuFlow AI.
+
+12
+00:00:56,719 --> 00:01:03,536
+On the frontend, we built a responsive web interface using React 19, TypeScript, Vite, and
+
+13
+00:01:03,536 --> 00:01:11,791
+Tailwind CSS, served through Nginx. The frontend communicates with a FastAPI backend exposing documented REST
+
+14
+00:01:11,791 --> 00:01:16,866
+APIs secured with JWT authentication and role-based access control.
+
+15
+00:01:16,866 --> 00:01:25,349
+PostgreSQL stores metadata, extracted fields, and audit logs, while ChromaDB manages dense vector embeddings for
+
+16
+00:01:25,349 --> 00:01:32,620
+semantic search. Background processing is handled by Celery and Redis, allowing heavy OCR and AI
+
+17
+00:01:32,620 --> 00:01:37,316
+inference tasks to run asynchronously with automatic recovery.
+
+18
+00:01:37,316 --> 00:01:46,708
+For document understanding, DocuFlow AI combines PyMuPDF, OpenCV, Tesseract 5, optional PaddleOCR, LayoutLMv3 for multimodal
+
+19
+00:01:46,708 --> 00:01:51,480
+classification, and Ollama running Qwen 2.5 and BGE-M3 locally.
+
+20
+00:01:52,080 --> 00:01:55,278
+Now let's open the live DocuFlow AI application.
+
+21
+00:01:55,278 --> 00:02:00,807
+Here is the main overview dashboard. On the left, the sidebar gives quick access to
+
+22
+00:02:00,807 --> 00:02:07,669
+Documents, Batches, AI Review, the AI Assistant, the Model Center, Analytics, Audit Logs, and Settings.
+
+23
+00:02:07,669 --> 00:02:13,931
+At the top, the processing pipeline status shows documents queued, in progress, and completed.
+
+24
+00:02:13,931 --> 00:02:21,658
+The dashboard displays real-time statistics directly from the database, including total documents, items waiting for
+
+25
+00:02:21,658 --> 00:02:26,322
+human review, average processing time, and verified evidence coverage.
+
+26
+00:02:26,322 --> 00:02:33,916
+Below that, interactive charts visualize daily processing activity and document type distribution, while the right
+
+27
+00:02:33,916 --> 00:02:37,580
+panel checks the live availability of local AI engines.
+
+28
+00:02:38,180 --> 00:02:42,633
+Let's walk through the complete lifecycle of a realistic invoice.
+
+29
+00:02:42,633 --> 00:02:48,319
+I open the upload dialog, drag in our synthetic Atlas Cloud invoice PDF, choose the
+
+30
+00:02:48,319 --> 00:02:53,251
+full AI mode with Ollama and embeddings, and label it as synthetic data.
+
+31
+00:02:53,251 --> 00:02:59,759
+Notice that the upload endpoint validates the real binary signature of every file before saving
+
+32
+00:02:59,759 --> 00:03:07,089
+it. Once submitted, the background worker reads the document, runs preprocessing, performs OCR when needed,
+
+33
+00:03:07,089 --> 00:03:14,145
+classifies the document as an invoice, and extracts structured fields using both multilingual rules and
+
+34
+00:03:14,145 --> 00:03:20,037
+the local Qwen 2.5 model. Opening the invoice in AI Review shows the original document
+
+35
+00:03:20,037 --> 00:03:26,682
+side by side with the extracted fields. Every key field—supplier, invoice number, date, due date,
+
+36
+00:03:26,682 --> 00:03:31,957
+subtotal, tax, total, and currency—is linked to a clickable source reference.
+
+37
+00:03:31,957 --> 00:03:36,821
+Clicking Source highlights the exact bounding box on the original page.
+
+38
+00:03:36,821 --> 00:03:42,849
+We can also toggle the OCR overlay, inspect the extracted raw text, check any validation
+
+39
+00:03:42,849 --> 00:03:47,850
+flags, and approve the document before exporting it as JSON, CSV, or PDF.
+
+40
+00:03:48,450 --> 00:03:52,144
+DocuFlow AI handles much more than clean PDF invoices.
+
+41
+00:03:52,144 --> 00:03:58,711
+Let's upload a batch containing multiple real-world formats at once: a scanned Nordic invoice, a
+
+42
+00:03:58,711 --> 00:04:05,278
+PNG café receipt, a SaaS contract PDF, an administrative certificate, a JPG access request form,
+
+43
+00:04:05,278 --> 00:04:08,835
+a multilingual Arabic and English invoice, and a CV.
+
+44
+00:04:08,835 --> 00:04:14,376
+At the same time, let's include invalid files: an empty PDF, a corrupted PNG, and
+
+45
+00:04:14,376 --> 00:04:20,260
+an unsupported plain text file. As you can see, DocuFlow AI handles errors gracefully.
+
+46
+00:04:20,260 --> 00:04:26,964
+The invalid files are clearly rejected with explicit error messages, while every valid document is
+
+47
+00:04:26,964 --> 00:04:33,599
+accepted and processed independently. Inside the Batches view, we can track the live progress bar
+
+48
+00:04:33,599 --> 00:04:40,577
+for each file. Opening the contract, receipt, scanned invoice, and multilingual document shows how the
+
+49
+00:04:40,577 --> 00:04:48,170
+system adapts its extraction schema automatically to each document type, supporting French, English, and Arabic
+
+50
+00:04:48,170 --> 00:04:52,890
+with right-to-left rendering and Eastern Arabic digits normalization.
+
+51
+00:04:53,490 --> 00:05:00,997
+Behind the scenes, DocuFlow AI combines several distinct layers of natural language processing and artificial
+
+52
+00:05:00,997 --> 00:05:08,228
+intelligence. First, computer vision and OCR convert scanned pages and images into structured text blocks
+
+53
+00:05:08,228 --> 00:05:16,011
+with normalized coordinates. OpenCV handles grayscale conversion, deskewing, denoising, and contrast enhancement.
+
+54
+00:05:16,011 --> 00:05:24,000
+Second, classical NLP normalizes Unicode text, strips diacritics, maps Arabic digits, and applies multilingual rules
+
+55
+00:05:24,000 --> 00:05:32,264
+and tokenization. Third, LayoutLMv3 provides multimodal document classification by combining page images, OCR words, and
+
+56
+00:05:32,264 --> 00:05:36,947
+two-dimensional bounding boxes using a local transformer checkpoint.
+
+57
+00:05:36,947 --> 00:05:44,523
+Fourth, Ollama runs Qwen 2.5 locally with strict JSON Schema decoding and explicit prompt-injection safeguards
+
+58
+00:05:44,523 --> 00:05:51,135
+to extract structured information. If the language model is offline or returns invalid JSON, the
+
+59
+00:05:51,135 --> 00:05:59,261
+pipeline safely degrades to deterministic rules. Finally, BGE-M3 generates dense vector embeddings stored in ChromaDB,
+
+60
+00:05:59,261 --> 00:06:04,220
+powering hybrid lexical and semantic search with reciprocal rank fusion.
+
+61
+00:06:04,820 --> 00:06:08,315
+Let's explore document management and the AI Assistant.
+
+62
+00:06:08,315 --> 00:06:13,654
+In the Documents page, users can search by name, filter by document type, status, or
+
+63
+00:06:13,654 --> 00:06:19,755
+collection, paginate through records, and run bulk actions such as CSV export or retrying failed
+
+64
+00:06:19,755 --> 00:06:25,284
+jobs. When I refresh the browser, all processed records remain persisted in PostgreSQL.
+
+65
+00:06:25,284 --> 00:06:30,686
+Now let's open the AI Assistant. Here, I can ask natural language questions across my
+
+66
+00:06:30,686 --> 00:06:34,627
+authorized documents using hybrid semantic and lexical search.
+
+67
+00:06:34,627 --> 00:06:40,919
+For example, asking about the invoice number or payment terms returns grounded passages with direct
+
+68
+00:06:40,919 --> 00:06:46,893
+links to the exact page source. Crucially, every citation returned by the local language model
+
+69
+00:06:46,893 --> 00:06:51,850
+is checked word-for-word against the retrieved text to prevent hallucinations.
+
+70
+00:06:51,850 --> 00:06:56,680
+Clicking a citation takes us straight to that page inside the review viewer.
+
+71
+00:06:57,280 --> 00:07:03,446
+DocuFlow AI also exposes a clean, well-documented REST API powered by FastAPI.
+
+72
+00:07:03,446 --> 00:07:11,351
+Here in Swagger UI, we can inspect every route grouped by domain: authentication, documents, review,
+
+73
+00:07:11,351 --> 00:07:19,731
+search, operations, and health probes. Let's inspect the interactive OpenAPI schema and call the readiness
+
+74
+00:07:19,731 --> 00:07:24,237
+endpoint to confirm the API and Celery queue are healthy.
+
+75
+00:07:24,237 --> 00:07:34,039
+Every private endpoint enforces JWT Bearer authentication, strict Pydantic input validation, and SQL-level ownership checks,
+
+76
+00:07:34,039 --> 00:07:39,810
+returning standard HTTP status codes such as 200, 202, 404, 409, and 422.
+
+77
+00:07:40,410 --> 00:07:44,779
+Finally, let's look at the operational tools inside DocuFlow AI.
+
+78
+00:07:44,779 --> 00:07:52,084
+In the Model Center, administrators can inspect the live status of Tesseract, PaddleOCR, LayoutLMv3, Ollama
+
+79
+00:07:52,084 --> 00:07:58,502
+LLM, and embeddings. You can view the installed Ollama model catalog, run real local inference
+
+80
+00:07:58,502 --> 00:08:06,012
+probes directly from the interface, and switch OCR providers, profiles, languages, or model names dynamically.
+
+81
+00:08:06,012 --> 00:08:15,023
+The Audit Log tracks every timestamped action—uploads, processing events, field corrections, exports, and configuration changes—with
+
+82
+00:08:15,023 --> 00:08:21,646
+filtering and safe CSV export. The Notifications drawer surfaces recent events in your scope, and
+
+83
+00:08:21,646 --> 00:08:28,609
+Settings lets users switch between French and English, toggle dark and light themes, manage role-based
+
+84
+00:08:28,609 --> 00:08:35,300
+accounts, control explicit document sharing, and check privacy and SMTP email notification status.
+
+85
+00:08:35,900 --> 00:08:44,241
+To conclude, DocuFlow AI combines optical character recognition, natural language processing and generative artificial intelligence
+
+86
+00:08:44,241 --> 00:08:51,435
+in a complete document processing application. It helps automate repetitive tasks, extract useful information and
+
+87
+00:08:51,435 --> 00:08:54,810
+simplify document management. Thank you for watching.

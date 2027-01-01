@@ -1,0 +1,239 @@
+1
+00:00:00,000 --> 00:00:05,929
+Bonjour à tous. Aujourd'hui, je vous présente DocuFlow AI, une plateforme de traitement intelligent
+
+2
+00:00:05,929 --> 00:00:12,637
+de documents qui combine le traitement automatique du langage naturel et l'intelligence artificielle générative.
+
+3
+00:00:12,637 --> 00:00:18,626
+Cette démonstration interactive vous guide pas à pas, de l'importation et l'OCR jusqu'à l'extraction
+
+4
+00:00:18,626 --> 00:00:21,620
+par LLM local et au benchmark réel de nos modèles.
+
+5
+00:00:22,320 --> 00:00:28,864
+Le traitement manuel des factures, reçus, contrats et formulaires est lent, répétitif et difficile
+
+6
+00:00:28,864 --> 00:00:33,940
+à vérifier. DocuFlow AI répond à ce besoin en local grâce à une architecture
+
+7
+00:00:33,940 --> 00:00:40,417
+conteneurisée claire : React 19 et TypeScript côté interface, FastAPI avec PostgreSQL et ChromaDB
+
+8
+00:00:40,417 --> 00:00:46,494
+côté backend, Celery et Redis pour les tâches asynchrones, ainsi que Tesseract 5, PaddleOCR
+
+9
+00:00:46,494 --> 00:00:51,770
+en option, LayoutLMv3 et Ollama exécutant Qwen 2.5 et BGE-M3 de manière privée.
+
+10
+00:00:52,470 --> 00:00:55,416
+Voici le tableau de bord en direct de DocuFlow AI.
+
+11
+00:00:55,416 --> 00:00:59,953
+En haut, le bandeau du pipeline affiche les documents en attente, en cours et
+
+12
+00:00:59,953 --> 00:01:05,255
+traités. Juste en dessous, ces quatre indicateurs temps réel présentent le nombre total de
+
+13
+00:01:05,255 --> 00:01:10,381
+documents, ceux en attente de révision, la durée moyenne de traitement et la couverture
+
+14
+00:01:10,381 --> 00:01:16,450
+des preuves vérifiées. Plus bas, les graphiques montrent l'activité quotidienne, les types de documents
+
+15
+00:01:16,450 --> 00:01:18,630
+et l'état réel des moteurs IA locaux.
+
+16
+00:01:19,330 --> 00:01:24,997
+Importons maintenant un lot réaliste de documents. En cliquant sur Importer, nous pouvons déposer
+
+17
+00:01:24,997 --> 00:01:28,969
+des PDF, des scans, des PNG et des JPG, choisir entre le mode rapide
+
+18
+00:01:28,969 --> 00:01:33,351
+par règles ou le mode complet avec Ollama et les embeddings, et marquer les
+
+19
+00:01:33,351 --> 00:01:38,258
+données synthétiques. Regardez ce qui se passe lorsque nous ajoutons un PDF vide, un
+
+20
+00:01:38,258 --> 00:01:41,354
+PNG corrompu et un fichier texte non pris en charge :
+
+21
+00:01:41,354 --> 00:01:46,671
+DocuFlow AI rejette clairement chaque fichier invalide tout en acceptant et en traitant les
+
+22
+00:01:46,671 --> 00:01:48,540
+fichiers valides indépendamment.
+
+23
+00:01:49,240 --> 00:01:53,546
+Ouvrons maintenant une facture traitée dans le studio de revue IA.
+
+24
+00:01:53,546 --> 00:01:57,852
+À gauche, le document original affiche les zones OCR interactives.
+
+25
+00:01:57,852 --> 00:02:04,245
+À droite, DocuFlow AI présente le type classifié automatiquement et chaque champ structuré extrait
+
+26
+00:02:04,245 --> 00:02:07,181
+par les règles et le modèle de langage local.
+
+27
+00:02:07,181 --> 00:02:11,944
+Suivez cette flèche : en cliquant sur Source pour le champ Total, la zone
+
+28
+00:02:11,944 --> 00:02:19,903
+correspondante s'illumine directement sur la facture originale. Chaque valeur reste vérifiable, modifiable, consultable en
+
+29
+00:02:19,903 --> 00:02:23,100
+texte OCR brut et exportable en JSON, CSV ou PDF.
+
+30
+00:02:23,800 --> 00:02:28,098
+DocuFlow AI s'adapte automatiquement à de nombreuses catégories de documents :
+
+31
+00:02:28,098 --> 00:02:34,435
+contrats avec parties, dates et renouvellement, tickets de caisse, formulaires administratifs, factures scannées et
+
+32
+00:02:34,435 --> 00:02:39,725
+documents multilingues arabe et anglais. Les chiffres arabes orientaux et l'écriture de droite à
+
+33
+00:02:39,725 --> 00:02:44,850
+gauche sont normalisés automatiquement afin de garder chaque champ exploitable et vérifiable.
+
+34
+00:02:45,550 --> 00:02:51,033
+Passons au chapitre Benchmark avec uniquement les résultats réels mesurés sur le jeu de
+
+35
+00:02:51,033 --> 00:02:55,948
+test synthétique de DocuFlow AI, composé de 14 documents et 52 champs annotés.
+
+36
+00:02:55,948 --> 00:03:02,944
+En classification et en extraction, les règles déterministes multilingues atteignent 100 pour cent d'exactitude
+
+37
+00:03:02,944 --> 00:03:08,742
+en seulement 8,78 millisecondes en moyenne. En comparaison, le modèle local compact Qwen 2.5
+
+38
+00:03:08,742 --> 00:03:13,657
+1.5B atteint 100 pour cent de conformité JSON et 46,2 pour cent d'exact match,
+
+39
+00:03:13,657 --> 00:03:17,628
+avec une latence moyenne de 14,6 secondes par document sur CPU.
+
+40
+00:03:17,628 --> 00:03:22,606
+Pour la recherche, l'approche lexicale obtient 100 pour cent de Recall at 3 sur
+
+41
+00:03:22,606 --> 00:03:27,774
+les gabarits exacts, contre 42,9 pour cent pour les embeddings sémantiques BGE-M3.
+
+42
+00:03:27,774 --> 00:03:34,328
+Ces mesures illustrent le compromis réel entre vitesse, déterminisme et flexibilité linguistique, ce qui
+
+43
+00:03:34,328 --> 00:03:40,315
+explique pourquoi DocuFlow AI associe règles, vérification des preuves et IA générative locale.
+
+44
+00:03:40,315 --> 00:03:45,735
+À noter également que les essais OCR Tesseract du rapport enregistré ont rencontré une
+
+45
+00:03:45,735 --> 00:03:49,390
+erreur d'import, que nous signalons en toute transparence.
+
+46
+00:03:50,090 --> 00:03:55,961
+Dans Documents, l'utilisateur peut filtrer par nom, type, statut ou collection, naviguer entre les
+
+47
+00:03:55,961 --> 00:03:59,376
+pages et conserver toutes ses données après rechargement.
+
+48
+00:03:59,376 --> 00:04:06,087
+Dans l'Assistant IA, la recherche hybride combine correspondance lexicale et similarité vectorielle ChromaDB par
+
+49
+00:04:06,087 --> 00:04:10,939
+fusion de rangs réciproque. Pour répondre à une question, le LLM local doit citer
+
+50
+00:04:10,939 --> 00:04:16,631
+des extraits exacts vérifiés mot pour mot, évitant les hallucinations et ouvrant directement la
+
+51
+00:04:16,631 --> 00:04:17,350
+page source.
+
+52
+00:04:18,050 --> 00:04:23,943
+Enfin, le Centre IA affiche la disponibilité réelle de Tesseract, PaddleOCR, LayoutLMv3, Ollama LLM
+
+53
+00:04:23,943 --> 00:04:28,942
+et des embeddings, permettant de changer de moteur OCR ou de modèle dynamiquement et
+
+54
+00:04:28,942 --> 00:04:34,716
+de lancer des sondes d'inférence locales. Le journal d'audit trace chaque événement horodaté avec
+
+55
+00:04:34,716 --> 00:04:40,966
+export CSV, les notifications résument l'activité récente, et les paramètres permettent de basculer entre
+
+56
+00:04:40,966 --> 00:04:45,311
+le français et l'anglais, de changer de thème, de gérer les comptes et de
+
+57
+00:04:45,311 --> 00:04:46,680
+vérifier le mode privé.
+
+58
+00:04:47,380 --> 00:04:54,536
+Pour conclure, DocuFlow AI associe reconnaissance optique de caractères, traitement automatique du langage naturel,
+
+59
+00:04:54,536 --> 00:05:01,568
+LayoutLMv3, intelligence artificielle générative locale et preuves vérifiables au sein d'une plateforme privée et
+
+60
+00:05:01,568 --> 00:05:03,870
+complète. Merci pour votre attention.

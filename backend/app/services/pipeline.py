@@ -74,8 +74,12 @@ def process_document(db, doc):
     classifier = {"provider": "rules", "version": rules.RULE_VERSION, "layout_ready": layout["ready"]}
     if layout["ready"]:
         try:
-            kind = providers.layout_classify(doc, doc.pages, layout)
-            classifier = {"provider": "layoutlmv3", **layout}
+            predicted = providers.layout_classify(doc, doc.pages, layout)
+            if predicted != "unknown" and kind in {"unknown", predicted}:
+                kind = predicted
+                classifier = {"provider": "layoutlmv3", **layout}
+            else:
+                classifier["layout_prediction"] = predicted
         except Exception as exc:
             classifier["fallback"] = type(exc).__name__
     doc.providers = doc.providers | {"classification": classifier}

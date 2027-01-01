@@ -1,0 +1,31 @@
+# DocuFlow AI — Interactive Demonstration Narration (EN)
+
+## 01_intro — Introduction
+Hello everyone. Today, I am going to present DocuFlow AI, an intelligent document processing platform powered by natural language processing and generative artificial intelligence. This interactive walkthrough highlights every operational feature, from document upload and OCR to local LLM extraction and our real benchmark comparison.
+
+## 02_problem — Problem and Architecture
+Manual processing of invoices, receipts, contracts, and administrative forms is slow, repetitive, and difficult to audit. DocuFlow AI solves this locally with a clean containerized architecture: React 19 and TypeScript on the frontend, FastAPI with PostgreSQL and ChromaDB on the backend, Celery and Redis for asynchronous processing, plus Tesseract 5, optional PaddleOCR, LayoutLMv3, and Ollama running Qwen 2.5 and BGE-M3 privately on your machine.
+
+## 03_dashboard — Dashboard Overview
+Here is the live DocuFlow AI dashboard. Look at the processing pipeline status bar at the top showing queued, processing, and completed jobs. Just below, these four real-time KPI cards display total documents, items waiting for review, average processing duration, and verified evidence coverage. Further down, interactive charts summarize daily activity, document types, and the live status of each local AI engine.
+
+## 04_upload — Document Upload & Error Handling
+Let's upload a batch of realistic documents. Clicking Upload opens the import dialog. Here, we can drag and drop PDFs, scans, PNGs, and JPGs, select between quick rules mode or full AI mode with Ollama and embeddings, and tag synthetic data. Watch what happens when we mix valid documents with an empty PDF, a corrupted PNG, and an unsupported text file: DocuFlow AI rejects every invalid file with a clear explanation while accepting and processing all valid files independently.
+
+## 05_ocr_extract — OCR, Classification & Evidence
+Now let's open a processed invoice in the AI Review studio. On the left, you see the original document with interactive OCR bounding boxes. On the right, DocuFlow AI displays the automatically classified type and every structured field extracted by rules and the local language model. Look closely at this arrow: clicking Source on the Total field highlights the exact matching region on the original invoice. Every value stays verifiable, and reviewers can edit, switch to the raw OCR text tab, approve, or export as JSON, CSV, or PDF.
+
+## 06_multi_docs — Multilingual & Multiple Document Types
+DocuFlow AI adapts automatically to diverse document categories. From contracts with parties, dates, and renewal terms, to café receipts, administrative forms, scanned invoices, and multilingual Arabic and English documents, the schema changes dynamically. Eastern Arabic digits and right-to-left text are normalized automatically so every field stays searchable and verifiable.
+
+## 07_benchmark — Model Benchmark (Real Measured Results)
+Now let's examine the Benchmark chapter using exclusively real measured results from DocuFlow AI's 14-document synthetic test suite covering 52 annotated fields. On classification and extraction, deterministic multilingual rules achieve 100 percent accuracy and exact match in just 8.78 milliseconds on average. In comparison, the compact local model Qwen 2.5 1.5B achieves a 100 percent valid JSON schema rate and 46.2 percent exact match, at an average latency of 14.6 seconds per document on CPU. For retrieval, lexical search achieves 100 percent Recall at 3 on exact templates, while semantic BGE-M3 embeddings reach 42.9 percent Recall at 3. These numbers illustrate the real engineering trade-off between speed, determinism, and flexible language understanding—which is why DocuFlow AI combines rules, evidence checking, and local generative AI rather than relying blindly on one model alone. Note also that Tesseract OCR benchmark runs encountered an import error in that saved report, so we report that honestly instead of inventing error rates.
+
+## 08_assistant — Document Management & AI Assistant
+In Documents, users can filter by name, type, status, or collection, paginate through records, and keep all data persisted across browser reloads. In the AI Assistant, hybrid search combines lexical matching with ChromaDB vector similarity using Reciprocal Rank Fusion. When answering a question, the local LLM must return exact verbatim quotes verified against the retrieved text, preventing hallucinations and linking directly back to the source page.
+
+## 09_models_settings — Model Center, Audit & Settings
+Finally, the Model Center shows live readiness for Tesseract, PaddleOCR, LayoutLMv3, Ollama LLM, and embeddings, allowing administrators to switch OCR engines or models dynamically and run live inference probes. The Audit Log records every timestamped event with CSV export, Notifications surface recent updates, and Settings lets users toggle French and English, switch themes, manage role-based accounts, and verify privacy mode.
+
+## 10_conclusion — Conclusion
+To conclude, DocuFlow AI combines optical character recognition, multilingual natural language processing, LayoutLMv3, local generative AI, and verifiable evidence in a complete, private document processing platform. Thank you for watching.

@@ -1,7 +1,6 @@
-/** Contrats des saisies de revue et du graphe de départ. */
+/** Contrats des saisies de revue. */
 import {describe, expect, it} from 'vitest'
 import {parseFields} from '../src/features/Review'
-import {starter} from '../src/features/Workflows'
 
 describe('revue',()=>{
   it('préserve les valeurs décimales et les champs absents',()=>{
@@ -10,10 +9,5 @@ describe('revue',()=>{
   })
   it('signale un JSON d’articles invalide',()=>{
     expect(()=>parseFields({items:'['})).toThrow()
-  })
-})
-describe('workflow initial',()=>{
-  it('conditionne l’export à l’approbation',()=>{
-    expect(starter().graph.edges).toContainEqual({source:'review',target:'export',branch:'approved'})
   })
 })

@@ -1,0 +1,239 @@
+1
+00:00:00,000 --> 00:00:05,880
+Hello everyone. Today, I am going to present DocuFlow AI, an intelligent document processing
+
+2
+00:00:05,880 --> 00:00:11,441
+platform powered by natural language processing and generative artificial intelligence.
+
+3
+00:00:11,441 --> 00:00:18,088
+This interactive walkthrough highlights every operational feature, from document upload and OCR to local
+
+4
+00:00:18,088 --> 00:00:21,220
+LLM extraction and our real benchmark comparison.
+
+5
+00:00:21,920 --> 00:00:30,402
+Manual processing of invoices, receipts, contracts, and administrative forms is slow, repetitive, and difficult
+
+6
+00:00:30,402 --> 00:00:36,668
+to audit. DocuFlow AI solves this locally with a clean containerized architecture:
+
+7
+00:00:36,668 --> 00:00:43,086
+React 19 and TypeScript on the frontend, FastAPI with PostgreSQL and ChromaDB on the
+
+8
+00:00:43,086 --> 00:00:51,339
+backend, Celery and Redis for asynchronous processing, plus Tesseract 5, optional PaddleOCR, LayoutLMv3, and
+
+9
+00:00:51,339 --> 00:00:56,000
+Ollama running Qwen 2.5 and BGE-M3 privately on your machine.
+
+10
+00:00:56,700 --> 00:01:02,159
+Here is the live DocuFlow AI dashboard. Look at the processing pipeline status bar
+
+11
+00:01:02,159 --> 00:01:06,021
+at the top showing queued, processing, and completed jobs.
+
+12
+00:01:06,021 --> 00:01:12,213
+Just below, these four real-time KPI cards display total documents, items waiting for review,
+
+13
+00:01:12,213 --> 00:01:20,135
+average processing duration, and verified evidence coverage. Further down, interactive charts summarize daily activity,
+
+14
+00:01:20,135 --> 00:01:24,130
+document types, and the live status of each local AI engine.
+
+15
+00:01:24,830 --> 00:01:30,791
+Let's upload a batch of realistic documents. Clicking Upload opens the import dialog.
+
+16
+00:01:30,791 --> 00:01:36,120
+Here, we can drag and drop PDFs, scans, PNGs, and JPGs, select between quick
+
+17
+00:01:36,120 --> 00:01:41,590
+rules mode or full AI mode with Ollama and embeddings, and tag synthetic data.
+
+18
+00:01:41,590 --> 00:01:46,990
+Watch what happens when we mix valid documents with an empty PDF, a corrupted
+
+19
+00:01:46,990 --> 00:01:52,600
+PNG, and an unsupported text file: DocuFlow AI rejects every invalid file with a
+
+20
+00:01:52,600 --> 00:01:58,140
+clear explanation while accepting and processing all valid files independently.
+
+21
+00:01:58,840 --> 00:02:02,866
+Now let's open a processed invoice in the AI Review studio.
+
+22
+00:02:02,866 --> 00:02:08,257
+On the left, you see the original document with interactive OCR bounding boxes.
+
+23
+00:02:08,257 --> 00:02:14,740
+On the right, DocuFlow AI displays the automatically classified type and every structured field
+
+24
+00:02:14,740 --> 00:02:18,016
+extracted by rules and the local language model.
+
+25
+00:02:18,016 --> 00:02:23,680
+Look closely at this arrow: clicking Source on the Total field highlights the exact
+
+26
+00:02:23,680 --> 00:02:30,095
+matching region on the original invoice. Every value stays verifiable, and reviewers can edit,
+
+27
+00:02:30,095 --> 00:02:34,667
+switch to the raw OCR text tab, approve, or export as JSON, CSV, or
+
+28
+00:02:34,667 --> 00:02:34,940
+PDF.
+
+29
+00:02:35,640 --> 00:02:39,833
+DocuFlow AI adapts automatically to diverse document categories.
+
+30
+00:02:39,833 --> 00:02:46,514
+From contracts with parties, dates, and renewal terms, to café receipts, administrative forms, scanned
+
+31
+00:02:46,514 --> 00:02:52,279
+invoices, and multilingual Arabic and English documents, the schema changes dynamically.
+
+32
+00:02:52,279 --> 00:02:59,157
+Eastern Arabic digits and right-to-left text are normalized automatically so every field stays searchable
+
+33
+00:02:59,157 --> 00:03:00,140
+and verifiable.
+
+34
+00:03:00,840 --> 00:03:07,724
+Now let's examine the Benchmark chapter using exclusively real measured results from DocuFlow AI's
+
+35
+00:03:07,724 --> 00:03:12,080
+14-document synthetic test suite covering 52 annotated fields.
+
+36
+00:03:12,080 --> 00:03:19,878
+On classification and extraction, deterministic multilingual rules achieve 100 percent accuracy and exact match
+
+37
+00:03:19,878 --> 00:03:25,849
+in just 8.78 milliseconds on average. In comparison, the compact local model Qwen 2.5
+
+38
+00:03:25,849 --> 00:03:31,469
+1.5B achieves a 100 percent valid JSON schema rate and 46.2 percent exact match,
+
+39
+00:03:31,469 --> 00:03:35,543
+at an average latency of 14.6 seconds per document on CPU.
+
+40
+00:03:35,543 --> 00:03:41,725
+For retrieval, lexical search achieves 100 percent Recall at 3 on exact templates, while
+
+41
+00:03:41,725 --> 00:03:45,800
+semantic BGE-M3 embeddings reach 42.9 percent Recall at 3.
+
+42
+00:03:45,800 --> 00:03:54,581
+These numbers illustrate the real engineering trade-off between speed, determinism, and flexible language understanding—which
+
+43
+00:03:54,581 --> 00:04:00,833
+is why DocuFlow AI combines rules, evidence checking, and local generative AI rather than
+
+44
+00:04:00,833 --> 00:04:07,226
+relying blindly on one model alone. Note also that Tesseract OCR benchmark runs encountered
+
+45
+00:04:07,226 --> 00:04:12,495
+an import error in that saved report, so we report that honestly instead of
+
+46
+00:04:12,495 --> 00:04:14,040
+inventing error rates.
+
+47
+00:04:14,740 --> 00:04:20,747
+In Documents, users can filter by name, type, status, or collection, paginate through records,
+
+48
+00:04:20,747 --> 00:04:24,006
+and keep all data persisted across browser reloads.
+
+49
+00:04:24,006 --> 00:04:30,269
+In the AI Assistant, hybrid search combines lexical matching with ChromaDB vector similarity using
+
+50
+00:04:30,269 --> 00:04:36,085
+Reciprocal Rank Fusion. When answering a question, the local LLM must return exact verbatim
+
+51
+00:04:36,085 --> 00:04:42,603
+quotes verified against the retrieved text, preventing hallucinations and linking directly back to the
+
+52
+00:04:42,603 --> 00:04:43,370
+source page.
+
+53
+00:04:44,070 --> 00:04:50,883
+Finally, the Model Center shows live readiness for Tesseract, PaddleOCR, LayoutLMv3, Ollama LLM, and
+
+54
+00:04:50,883 --> 00:04:57,832
+embeddings, allowing administrators to switch OCR engines or models dynamically and run live inference
+
+55
+00:04:57,832 --> 00:05:04,576
+probes. The Audit Log records every timestamped event with CSV export, Notifications surface recent
+
+56
+00:05:04,576 --> 00:05:11,525
+updates, and Settings lets users toggle French and English, switch themes, manage role-based accounts,
+
+57
+00:05:11,525 --> 00:05:13,160
+and verify privacy mode.
+
+58
+00:05:13,860 --> 00:05:22,712
+To conclude, DocuFlow AI combines optical character recognition, multilingual natural language processing, LayoutLMv3, local
+
+59
+00:05:22,712 --> 00:05:29,208
+generative AI, and verifiable evidence in a complete, private document processing platform.
+
+60
+00:05:29,208 --> 00:05:30,850
+Thank you for watching.

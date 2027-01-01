@@ -1,0 +1,20 @@
+{
+  "name": "docuflow-remotion-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:en": "remotion render src/index.ts DocuFlowEN ../DocuFlow_AI_Demo_EN_Interactive.mp4 --codec=h264 --concurrency=2",
+    "build:fr": "remotion render src/index.ts DocuFlowFR ../DocuFlow_AI_Demo_FR_Interactive.mp4 --codec=h264 --concurrency=2"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.290",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.290"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.8.0"
+  }
+}
