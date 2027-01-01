@@ -1,6 +1,16 @@
-# DocuFlow AI — Intelligent Document Processing & Business Automation
+# DocuFlow AI — Traitement et revue de documents
 
 **Groupe 1 · EMSI Marrakech**
+
+DocuFlow AI est une application web qui transforme des factures, formulaires et autres PDF ou images en données structurées. Elle combine OCR, classification et extraction de champs avec une revue humaine. L’utilisateur peut vérifier chaque preuve disponible dans le document, corriger les données et exporter le résultat en PDF, JSON ou CSV.
+
+## Démonstration sur Azure
+
+- [Ouvrir DocuFlow AI](https://docuflow-demo-hbelgouzdem.belgiumcentral.cloudapp.azure.com/)
+- [Vérifier la disponibilité de l’API](https://docuflow-demo-hbelgouzdem.belgiumcentral.cloudapp.azure.com/ready)
+- [Consulter la procédure de déploiement](docs/azure.md)
+
+La connexion nécessite un compte transmis par l’équipe en privé. Pour la démonstration, utilisez les documents synthétiques fournis dans `samples/pdf/`.
 
 ## 1. Présentation
 

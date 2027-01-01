@@ -60,13 +60,22 @@ def _paddle_model_present(path):
 
 @lru_cache(maxsize=2)
 def _paddle(profile, language, det, rec):
+    import yaml
     from paddleocr import PaddleOCR
+
+    def model_name(directory):
+        config = Path(directory) / "inference.yml"
+        if config.is_file():
+            return yaml.safe_load(config.read_text(encoding="utf-8")).get("Global", {}).get("model_name")
+        return None
 
     return PaddleOCR(
         device="cpu",
         lang=language,
         text_detection_model_dir=det,
         text_recognition_model_dir=rec,
+        text_detection_model_name=model_name(det),
+        text_recognition_model_name=model_name(rec),
         use_doc_orientation_classify=False,
         use_doc_unwarping=False,
         use_textline_orientation=False,
