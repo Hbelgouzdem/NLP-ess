@@ -115,20 +115,8 @@ Les PNG transparents sont composités sur fond blanc. Les PDF mixtes combinent t
 
 La lecture dépend de la qualité du scan, des langues OCR et des modèles installés. Certains documents restent à corriger humainement. La classification couvre les types déclarés dans les schémas et les règles. Le PDF exporte une synthèse de champs. L'interface ne propose pas la suppression définitive des documents.
 
-## 18. Répartition des tâches
 
-- Houssam Belgouzdem — **contributions individuelles à compléter**.
-- Zineb Zioual — **contributions individuelles à compléter**.
-
-La [répartition des interventions](presentation/REPARTITION_INTERVENTIONS.md) propose un déroulé oral indépendant des contributions à confirmer.
-
-## 19. Vidéo de présentation
-
-**[INSÉRER ICI LE LIEN GOOGLE DRIVE DE LA VIDÉO]**
-
-Vérifier depuis une fenêtre privée que le professeur peut ouvrir la vidéo sans demande d'autorisation. Le [script de tournage](presentation/SCRIPT_VIDEO_FR.md) prépare la vidéo.
-
-## 20. Informations du groupe
+## 18. Informations du groupe
 
 - **Groupe 1 · EMSI Marrakech**
 - **Houssam Belgouzdem** — Représentant
